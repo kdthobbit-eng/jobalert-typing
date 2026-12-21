@@ -242,7 +242,7 @@
       var ok = tw[i] === this.pWords[i]; states.push(ok); if (!ok) wrong++;
     }
     var mins = Math.max(this.elapsed, 1) / 60;
-    var gross = this.started ? (this.typedKeystrokes() / 5) / mins : 0;
+    var gross = this.started && this.elapsed >= 5 ? (this.typedKeystrokes() / 5) / mins : 0;
     var curWord = tw[cur] || "", target = this.pWords[cur] || "";
     return {
       current: Math.max(cur, 0), states: states, wrongLive: wrong, typedWords: tw.length,
