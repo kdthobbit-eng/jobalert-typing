@@ -69,7 +69,7 @@
       ["नीचे की लाइन", "ce ve be ne me ,e cs vs bs ns ms /e cx vx bx nx mx /x ca va"],
       ["Shift अक्षर", "Yejl Ye Ka Ke La Ma Kle Ul Pe Ie Oe Ae Se Ee Fe Ge He Ie"],
       ["आम शब्द", "ke kr ks csx uw Qj ms ka Yr /u bu hj lLe ke kr ks csx uw"],
-      ["छोटे वाक्य", "Yejl kr Eldce iexbax csx ymlr uw> imlr ka hmxs Yr vjb uw>"]
+      ["छोटे वाक्य", "Yejl kr Eldce iexbax csx ymlr uw> /u mur uw> bu Yr i/e>"]
     ]
   };
 
