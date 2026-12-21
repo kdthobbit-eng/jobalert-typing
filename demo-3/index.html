@@ -3,188 +3,60 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Job Alert · Focus Typing</title>
-<meta name="description" content="Job Alert Focus Typing — हिंदी कृतिदेव, मंगल और English टाइपिंग, ऑन-स्क्रीन कीबोर्ड के साथ।">
+<title>Job Alert Typing · Focus</title>
+<meta name="description" content="Job Alert Typing Focus: डार्क डिज़ाइन, ऑन-स्क्रीन कीबोर्ड, कृतिदेव, मंगल और English टाइपिंग टेस्ट।">
 <link rel="icon" href="../assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Mukta:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/base.css?v=3">
 <style>
-:root{--bg:#0e1116;--bg2:#151a22;--bg3:#1c2330;--line:#262f3e;--ink:#e8ecf3;--mut:#8792a6;--dim:#4b5568;--amb:#ffb020;--amb2:#ffcf6b;--grn:#3ddc97;--red:#ff5d6c;--vio:#a78bfa}
-*{box-sizing:border-box}html,body{margin:0;height:100%}
-body{font-family:Manrope,Mukta,system-ui,sans-serif;background:radial-gradient(1200px 500px at 50% -150px,#1d2533 0,var(--bg) 60%) fixed;color:var(--ink);font-size:15px}
-.mono{font-family:"JetBrains Mono",monospace}
-.top{max-width:1100px;margin:auto;display:flex;align-items:center;gap:14px;padding:18px 22px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:18px}
-.logo img{width:34px;height:34px;border-radius:10px}
-.logo span{color:var(--amb)}
-.top .sp{flex:1}.top a.lk{color:var(--mut);text-decoration:none;font-size:13.5px;border:1px solid var(--line);padding:6px 12px;border-radius:999px}.top a.lk:hover{color:var(--ink)}
-.wrap{max-width:1100px;margin:auto;padding:0 22px}
-.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:8px;margin:6px auto 18px;width:fit-content;max-width:100%}
-.grp{display:flex;gap:2px;padding:0 6px;border-right:1px solid var(--line);align-items:center}.grp:last-child{border:0}
-.grp button{background:none;border:0;color:var(--mut);font:inherit;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:9px;cursor:pointer}
-.grp button:hover{color:var(--ink)}.grp button.on{color:#111;background:var(--amb)}
-.grp select{background:var(--bg3);border:1px solid var(--line);color:var(--ink);font:inherit;font-size:13px;padding:6px 8px;border-radius:8px}
-.hud{display:flex;gap:28px;justify-content:center;margin:4px 0 16px;color:var(--mut);font-size:13px;align-items:baseline}
-.hud b{font-size:30px;color:var(--amb);font-weight:700;margin-right:4px}.hud .big b{font-size:44px}
-.stage{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.passage{height:178px;overflow:hidden;padding:22px 30px;font-size:24px;line-height:44px;color:var(--dim);position:relative;font-weight:500}
-.lang-hi .passage{font-family:Mukta,sans-serif;font-size:27px}
-.passage .w{border-radius:5px;padding:0 2px;transition:color .1s}
-.w.ok{color:var(--ink)}.w.bad{color:var(--red);text-decoration:underline 2px rgba(255,93,108,.5);text-underline-offset:6px}
-.w.cur{color:var(--amb2);background:rgba(255,176,32,.1);box-shadow:inset 0 -3px 0 var(--amb)}.w.cur.warn{color:var(--red);box-shadow:inset 0 -3px 0 var(--red);background:rgba(255,93,108,.1)}
-.typed{border-top:1px solid var(--line);background:#11151c}
-textarea{width:100%;height:96px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:20px;line-height:1.7;padding:16px 30px;resize:none;outline:none;caret-color:var(--amb)}
-.lang-hi textarea{font-family:Mukta,sans-serif;font-size:22px}
-textarea::placeholder{color:var(--dim)}
-.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;background:rgba(14,17,22,.72);backdrop-filter:blur(3px);cursor:pointer;font-weight:600;color:var(--ink);text-align:center;padding:20px}
-.overlay small{color:var(--mut);font-weight:500}
-.actions{display:flex;justify-content:center;gap:10px;margin:16px 0}
-.btn{appearance:none;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:inherit;font-weight:700;padding:10px 18px;border-radius:12px;cursor:pointer}
-.btn:hover{border-color:var(--dim)}.btn.p{background:var(--amb);border-color:var(--amb);color:#151000}
-/* keyboard */
-.kb{margin:10px auto 0;max-width:900px;user-select:none}
-.kb .r{display:flex;gap:6px;justify-content:center;margin-bottom:6px}
-.k{position:relative;height:48px;min-width:48px;flex:0 0 48px;border-radius:9px;background:var(--bg2);border:1px solid var(--line);border-bottom-width:3px;display:flex;align-items:flex-end;justify-content:flex-start;padding:4px 6px;font-size:11px;color:var(--dim);transition:transform .06s,background .06s}
-.k .u{position:absolute;right:6px;top:3px;font-size:19px;color:var(--ink);font-family:Mukta,Manrope,sans-serif}
-.k.wide{flex-basis:78px}.k.wider{flex-basis:100px}.k.space{flex-basis:330px}
-.k.home{border-bottom-color:#5b4a1e}
-.k.dn{background:var(--amb);color:#111;transform:translateY(2px)}.k.dn .u{color:#111}
-.kbnote{text-align:center;color:var(--mut);font-size:12.5px;margin:6px 0 30px}
-/* result */
-#result{display:none}
-.rtop{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:12px;margin:6px 0 14px}
-.rbox{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px}
-.rbox span{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:1px}.rbox b{display:block;font-size:34px;font-weight:800;color:var(--ink)}
-.rbox.hero b{font-size:58px;color:var(--amb);line-height:1.05}
-.rgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:14px}
-.rgrid .rbox b{font-size:24px}
-.diffbox{background:var(--bg2);border:1px solid var(--line);border-radius:16px}
-.diffbox h3{margin:0;padding:14px 18px;border-bottom:1px solid var(--line);font-size:14px;color:var(--mut);font-weight:600;display:flex;gap:14px;flex-wrap:wrap}
-.diffbox h3 i{font-style:normal}.diff{padding:16px 18px;line-height:2.2;font-size:17px;max-height:400px;overflow:auto;color:#c7cfdc}
-.lang-hi .diff{font-family:Mukta,sans-serif;font-size:19px}
-.d-sub s,.d-half s{color:var(--dim)}.d-sub b{color:var(--red);background:rgba(255,93,108,.12);padding:1px 5px;border-radius:5px}
-.d-half b{color:var(--amb2);background:rgba(255,176,32,.12);padding:1px 5px;border-radius:5px}.d-del{color:var(--dim);text-decoration:line-through}
-.d-ins{color:var(--vio);background:rgba(167,139,250,.12);padding:1px 5px;border-radius:5px}
-.mist{margin-top:14px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.mist table{width:100%;border-collapse:collapse;font-size:14px}.mist td,.mist th{padding:9px 14px;border-bottom:1px solid var(--line);text-align:left}
-.mist th{color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.8px}
-.lang-hi .mist td{font-family:Mukta,sans-serif;font-size:16px}
-footer{color:var(--dim);text-align:center;font-size:12.5px;padding:24px}
-@media (max-width:820px){.kb,.kbnote{display:none}.passage{padding:16px 18px;font-size:20px;line-height:38px;height:154px}.lang-hi .passage{font-size:22px}textarea{padding:14px 18px}.rtop{grid-template-columns:1fr 1fr}.rgrid{grid-template-columns:repeat(3,1fr)}.hud{gap:16px}.hud .big b{font-size:34px}}
+:root{--bg:#0e1116;--card:#151a22;--line:#262f3e;--ink:#e8ecf3;--mut:#8792a6;--pri:#ffb020;--pri-ink:#151000;--ok:#3ddc97;--bad:#ff5d6c;--hl:rgba(255,176,32,.14);--radius:14px}
+body{font-family:Manrope,Mukta,sans-serif;background:radial-gradient(1200px 500px at 50% -180px,#1f2735 0,var(--bg) 60%) fixed;color:var(--ink)}
+.lang-hi .passage,.lang-hi textarea,.diff.lang-hi,table.lang-hi td,.k u{font-family:Mukta,sans-serif!important}
+.top{max-width:1160px;margin:auto;display:flex;align-items:center;gap:14px;padding:16px 22px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:18px}.logo img{width:34px;height:34px;border-radius:10px}.logo span{color:var(--pri)}
+.top nav{display:flex;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:5px;margin:0 auto}
+.top nav a{color:var(--mut);text-decoration:none;font-weight:700;font-size:13.5px;padding:7px 12px;border-radius:10px;white-space:nowrap}.top nav a:hover{color:var(--ink)}.top nav a.active{background:var(--pri);color:#151000}
+#userBox{display:flex;gap:8px}.ubtn{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:11px;font-weight:700;font-size:13.5px;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--card);white-space:nowrap}
+.ubtn.solid{background:var(--pri);color:#151000;border-color:var(--pri)}.ubtn .av{width:24px;height:24px;border-radius:50%;background:var(--pri);color:#151000;display:grid;place-items:center;font-size:12px}
+#menuBtn{display:none}
+main#app{max-width:1160px;margin:0 auto;padding:16px 22px 40px;min-height:70vh}
+.btn-p{background:var(--pri);color:#151000}.btn-p:hover{filter:brightness(1.08)}.btn-g{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.page-head h1{font-size:30px;letter-spacing:-.5px}
+.hero{background:linear-gradient(135deg,#1b2230,#121722);border:1px solid var(--line);border-radius:22px}
+.hero h1 em{font-style:normal;color:var(--pri)}.hero p{color:var(--mut)}.eyebrow{background:rgba(255,176,32,.12);color:var(--pri)}
+.hero-card{background:#0f141c;border:1px solid var(--line)}
+.stats{background:var(--card);border:1px solid var(--line);border-radius:18px}.stats b{color:var(--pri);font-family:"JetBrains Mono",monospace}
+.exam-card .ic{filter:saturate(1.2)}.exam-card .meta,.exam-card .go{color:var(--pri)}
+.tabs button,.tabs a{background:var(--card);color:var(--mut)}.tabs button.on,.tabs a.on{background:var(--pri);color:#151000;border-color:var(--pri)}
+.badge{background:rgba(255,176,32,.14);color:var(--pri)}
+.field input,.field select,.field textarea,.pre select{background:#0f141c}
+.table th{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.8px}
+.test-shell .t-head{background:var(--card);border:1px solid var(--line);border-radius:18px 18px 0 0}.t-timer{color:var(--pri);font-family:"JetBrains Mono",monospace;font-size:34px}
+.t-body{border-radius:0 0 18px 18px;overflow:hidden}.passage{color:#4b5568;font-size:22px;line-height:2}.lang-hi .passage{font-size:25px}
+.w.ok{color:var(--ink)}.w.bad{text-decoration:underline 2px rgba(255,93,108,.6);text-underline-offset:6px}.w.cur{color:#ffcf6b;box-shadow:inset 0 -3px 0 var(--pri)}
+.test-shell textarea{background:#11151c;caret-color:var(--pri)}
+.res-main{background:linear-gradient(140deg,#2a2210,#151a22);border-color:#4a3a12}.res-main b{color:var(--pri);font-family:"JetBrains Mono",monospace}
+.kpi b{font-family:"JetBrains Mono",monospace}
+.d-ok{color:#c7cfdc}.d-sub b{background:rgba(255,93,108,.18);color:#ff8f9a}.d-half b{background:rgba(255,176,32,.18);color:#ffcf6b}.d-ins{background:rgba(167,139,250,.18);color:#c4b5fd}
+footer{color:var(--mut);text-align:center;font-size:13px;padding:26px 22px;border-top:1px solid var(--line)}footer a{text-decoration:none;margin:0 8px}footer a:hover{color:var(--pri)}
+@media(max-width:1060px){#menuBtn{display:inline-flex}.top{flex-wrap:wrap}.top nav{display:none;order:3;width:100%;flex-wrap:wrap}body.menu-open .top nav{display:flex}#userBox{margin-left:auto}}
 </style>
 </head>
 <body>
 <header class="top">
-  <a class="logo" href="./"><img src="../assets/logo-mark.png" alt="">Job Alert <span>Focus</span></a>
-  <div class="sp"></div><a class="lk" href="../">All demos</a>
+  <a class="logo" href="#/"><img src="../assets/logo-mark.png" alt="">Job Alert <span>Focus</span></a>
+  <nav><a href="#/" data-nav="home">Home</a><a href="#/exams" data-nav="exams">Tests</a><a href="#/daily" data-nav="daily">Live</a><a href="#/learn" data-nav="learn">Learn</a><a href="#/leaderboard" data-nav="leaderboard">Ranks</a><a href="#/history" data-nav="history">Results</a><a href="#/notices" data-nav="notices">Updates</a><a href="#/about" data-nav="about">About</a></nav>
+  <div id="userBox"></div><button class="ubtn" id="menuBtn" aria-label="Menu">☰</button>
 </header>
 
-<main class="wrap">
-  <div class="bar" id="bar">
-    <div class="grp" id="gMode"><button data-v="kruti" class="on">कृतिदेव</button><button data-v="inscript">मंगल</button><button data-v="en">English</button></div>
-    <div class="grp" id="gTime"><button data-v="2">2m</button><button data-v="5">5m</button><button data-v="10" class="on">10m</button><button data-v="15">15m</button><button data-v="20">20m</button></div>
-    <div class="grp"><select id="psg" aria-label="Passage"></select></div>
-    <div class="grp" id="gOpt"><button data-v="bs" class="on" title="Backspace allowed">⌫</button><button data-v="kb" class="on" title="On-screen keyboard">⌨</button><button data-v="hl" class="on" title="Live highlight">◐</button></div>
-  </div>
+<main id="app"></main>
 
-  <section id="test">
-    <div class="hud mono"><div class="big"><b id="timer">10:00</b></div><div><b id="speed">0</b>wpm</div><div><b id="wordsN">0</b>words</div><div><b id="wrongN">0</b>wrong</div></div>
-    <div class="stage" id="stage">
-      <div class="passage" id="passage"></div>
-      <div class="typed"><textarea id="ta" aria-label="Typing area" placeholder="टाइप करना शुरू करें…"></textarea></div>
-      <div class="overlay" id="ov">▶ यहाँ क्लिक करें और टाइप करना शुरू करें<small>पहला अक्षर दबाते ही घड़ी चलेगी · Esc = नया टेस्ट</small></div>
-    </div>
-    <div class="actions"><button class="btn" id="restart">↻ Restart</button><button class="btn p" id="submit">Submit</button></div>
-    <div class="kb" id="kb"></div>
-    <div class="kbnote" id="kbnote"></div>
-  </section>
+<footer><div><a href="#/exams">Tests</a><a href="#/learn">Learn</a><a href="#/plans">Plans</a><a href="#/faq">FAQ</a><a href="#/contact">Contact</a><a href="#/admin">Admin</a><a href="../">All designs</a></div><p>© <span id="yr"></span> Job Alert Typing · Focus · Demo website</p></footer>
 
-  <section id="result">
-    <div class="rtop">
-      <div class="rbox hero"><span>Net speed</span><b id="rNet" class="mono">0</b></div>
-      <div class="rbox"><span>Gross</span><b id="rGross" class="mono">0</b></div>
-      <div class="rbox"><span>Accuracy</span><b id="rAcc" class="mono">0%</b></div>
-      <div class="rbox"><span>Time</span><b id="rTime" class="mono">0</b></div>
-    </div>
-    <div class="rgrid">
-      <div class="rbox"><span>Words</span><b id="rWords" class="mono">0</b></div>
-      <div class="rbox"><span>Correct</span><b id="rOk" class="mono">0</b></div>
-      <div class="rbox"><span>Full err</span><b id="rFull" class="mono">0</b></div>
-      <div class="rbox"><span>Half err</span><b id="rHalf" class="mono">0</b></div>
-      <div class="rbox"><span>Keystrokes</span><b id="rKs" class="mono">0</b></div>
-      <div class="rbox"><span>Error %</span><b id="rEp" class="mono">0</b></div>
-    </div>
-    <div class="diffbox"><h3>Replay <i style="color:var(--red)">■ गलत</i><i style="color:var(--amb)">■ आधी</i><i>■ छूटा</i><i style="color:var(--vio)">■ अतिरिक्त</i></h3><div class="diff" id="diff"></div></div>
-    <div class="mist"><table><thead><tr><th>#</th><th>होना था</th><th>टाइप हुआ</th><th>प्रकार</th></tr></thead><tbody id="mlist"></tbody></table></div>
-    <div class="actions"><button class="btn p" id="again">↻ Next test</button></div>
-  </section>
-</main>
-<footer>© <span id="yr"></span> Job Alert · Focus typing practice</footer>
-
-<script src="../shared/passages.js?v=2"></script>
-<script src="../shared/typing.js?v=2"></script>
-<script>
-(function(){
-  var $=function(id){return document.getElementById(id)};$("yr").textContent=new Date().getFullYear();
-  var st={mode:"kruti",dur:10,bs:true,kb:true,hl:true},eng,upd;
-  function seg(id,fn){[].forEach.call($(id).querySelectorAll("button"),function(b){b.onclick=function(){fn(b)}})}
-  seg("gMode",function(b){[].forEach.call($("gMode").children,function(x){x.classList.toggle("on",x===b)});st.mode=b.dataset.v;fillP();reset()});
-  seg("gTime",function(b){[].forEach.call($("gTime").children,function(x){x.classList.toggle("on",x===b)});st.dur=+b.dataset.v;reset()});
-  seg("gOpt",function(b){b.classList.toggle("on");st[b.dataset.v]=b.classList.contains("on");if(b.dataset.v==="kb")drawKb();else reset()});
-  function fillP(){$("psg").innerHTML=JA.passages(JA.MODES[st.mode].lang).map(function(p){return '<option value="'+p.id+'">'+JA.esc(p.title)+"</option>"}).join("")}
-  $("psg").onchange=reset;
-  var ROWS=[["`1234567890-=","Backquote Digit1 Digit2 Digit3 Digit4 Digit5 Digit6 Digit7 Digit8 Digit9 Digit0 Minus Equal"],
-    ["qwertyuiop[]\\","KeyQ KeyW KeyE KeyR KeyT KeyY KeyU KeyI KeyO KeyP BracketLeft BracketRight Backslash"],
-    ["asdfghjkl;'","KeyA KeyS KeyD KeyF KeyG KeyH KeyJ KeyK KeyL Semicolon Quote"],
-    ["zxcvbnm,./","KeyZ KeyX KeyC KeyV KeyB KeyN KeyM Comma Period Slash"]];
-  var SHIFT={"`":"~","1":"!","2":"@","3":"#","4":"$","5":"%","6":"^","7":"&","8":"*","9":"(","0":")","-":"_","=":"+","[":"{","]":"}","\\":"|",";":":","'":"\"",",":"<",".":">","/":"?"};
-  var shift=false;
-  function lab(ch){var c=shift?(SHIFT[ch]||ch.toUpperCase()):ch;var u=JA.keyLabel(st.mode,c);return {k:c,u:st.mode==="en"?"":u}}
-  function drawKb(){
-    $("kb").style.display=st.kb?"":"none";$("kbnote").style.display=st.kb?"":"none";if(!st.kb)return;
-    var h="";ROWS.forEach(function(r,ri){var codes=r[1].split(" ");h+='<div class="r">';
-      if(ri===2)h+='<div class="k wide" data-c="CapsLock">caps</div>';if(ri===3)h+='<div class="k wider" data-c="ShiftLeft">shift</div>';if(ri===1)h+='<div class="k wide" data-c="Tab">tab</div>';
-      r[0].split("").forEach(function(ch,i){var L=lab(ch),home=/^Key[FJ]$/.test(codes[i]);h+='<div class="k'+(home?" home":"")+'" data-c="'+codes[i]+'">'+JA.esc(L.k)+(L.u?'<span class="u">'+JA.esc(L.u)+"</span>":"")+"</div>"});
-      if(ri===0)h+='<div class="k wide" data-c="Backspace">⌫</div>';if(ri===2)h+='<div class="k wide" data-c="Enter">enter</div>';if(ri===3)h+='<div class="k wider" data-c="ShiftRight">shift</div>';
-      h+="</div>"});
-    h+='<div class="r"><div class="k space" data-c="Space">space</div></div>';
-    $("kb").innerHTML=h;
-    $("kbnote").textContent=st.mode==="kruti"?"कृतिदेव (Remington) लेआउट · Shift दबाएँ तो Shift वाले अक्षर दिखेंगे":st.mode==="inscript"?"मंगल (Inscript) लेआउट · Shift दबाएँ तो Shift वाले अक्षर दिखेंगे":"English (QWERTY) · F और J पर उँगलियाँ रखें";
-  }
-  function onKey(e,down){
-    if(e.key==="Shift"&&shift!==down){shift=down;drawKb()}
-    var k=$("kb").querySelector('[data-c="'+e.code+'"]');if(k)k.classList.toggle("dn",down);
-  }
-  document.addEventListener("keydown",function(e){if(e.key==="Escape"){e.preventDefault();reset()}});
-  function show(id){$("test").style.display=id==="test"?"block":"none";$("result").style.display=id==="result"?"block":"none";$("bar").style.display=id==="test"?"flex":"none"}
-  function reset(){
-    var p=window.JA_PASSAGES.filter(function(x){return x.id===$("psg").value})[0]||JA.passages(JA.MODES[st.mode].lang)[0];
-    if(eng)eng.destroy();
-    document.body.classList.toggle("lang-hi",JA.MODES[st.mode].lang==="hi");
-    $("timer").textContent=JA.fmtTime(st.dur*60);["speed","wordsN","wrongN"].forEach(function(i){$(i).textContent="0"});
-    eng=new JA.Engine({passage:p.text,mode:st.mode,minutes:st.dur,backspace:st.bs,onKey:onKey,
-      onTick:function(left,l){$("timer").textContent=JA.fmtTime(left);$("speed").textContent=Math.round(l.gross)},
-      onUpdate:function(l){upd(l,st.hl);$("wordsN").textContent=l.typedWords;$("wrongN").textContent=st.hl?l.wrongLive:"–"},
-      onFinish:result});
-    upd=JA.renderPassage($("passage"),eng);eng.attach($("ta"));upd(eng.live(),st.hl);$("passage").scrollTop=0;
-    $("ov").style.display="flex";drawKb();show("test");
-  }
-  $("ov").onclick=function(){$("ov").style.display="none";$("ta").focus()};
-  $("ta").addEventListener("blur",function(){if(eng&&!eng.finished&&!eng.started)$("ov").style.display="flex"});
-  $("ta").addEventListener("focus",function(){$("ov").style.display="none"});
-  $("restart").onclick=reset;$("again").onclick=function(){reset();$("ov").click()};
-  $("submit").onclick=function(){if(eng)eng.finish("submit")};
-  function result(r){
-    $("rNet").textContent=r.net.toFixed(1);$("rGross").textContent=r.gross.toFixed(1);$("rAcc").textContent=r.accuracy.toFixed(1)+"%";$("rTime").textContent=JA.fmtTime(r.elapsed);
-    $("rWords").textContent=r.typedWords;$("rOk").textContent=r.correct;$("rFull").textContent=r.full;$("rHalf").textContent=r.half;$("rKs").textContent=r.keystrokes;$("rEp").textContent=r.errorPct.toFixed(1);
-    $("diff").innerHTML=r.ops.length?JA.renderDiff(r.ops):"<em>कुछ टाइप नहीं हुआ।</em>";
-    var T={sub:"गलत शब्द",half:"आधी गलती",del:"छूटा शब्द",ins:"अतिरिक्त शब्द"};
-    var ml=JA.mistakeList(r.ops,60);
-    $("mlist").innerHTML=ml.length?ml.map(function(m,i){return "<tr><td>"+(i+1)+"</td><td>"+JA.esc(m.expected)+"</td><td>"+JA.esc(m.typed)+"</td><td>"+T[m.type]+"</td></tr>"}).join(""):'<tr><td colspan="4">कोई गलती नहीं 🎉</td></tr>';
-    show("result");window.scrollTo(0,0);
-  }
-  fillP();reset();
-})();
-</script>
+<script src="../shared/passages.js?v=3"></script>
+<script src="../shared/typing.js?v=3"></script>
+<script src="../shared/site.js?v=3"></script>
+<script>JASite.init({ns:"d3",keyboard:true,heroTitle:"Focus करें, <em>speed</em> अपने आप बढ़ेगी"});</script>
 </body>
 </html>
