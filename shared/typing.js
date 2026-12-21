@@ -236,14 +236,21 @@
   Engine.prototype.live = function () {
     var tw = words(this.text), endsSpace = /\s$/.test(this.text) || this.text === "";
     var cur = endsSpace ? tw.length : tw.length - 1;
-    var states = [], wrong = 0;
-    for (var i = 0; i < tw.length; i++) {
-      if (i === cur) break;
-      var ok = tw[i] === this.pWords[i]; states.push(ok); if (!ok) wrong++;
+    // live alignment: a skipped or extra word does not turn every later word red
+    var P = this.pWords, states = [], wrong = 0, p = 0;
+    for (var i = 0; i < tw.length && i < cur; i++) {
+      var w = tw[i];
+      if (w === P[p]) { states[p++] = true; continue; }
+      var k = -1;
+      for (var d = 1; d <= 3; d++) if (P[p + d] === w) { k = p + d; break; }
+      if (k > 0) { while (p < k) { states[p++] = false; wrong++; } states[p++] = true; continue; }
+      if (i + 1 < cur && tw[i + 1] === P[p]) { wrong++; continue; }
+      states[p++] = false; wrong++;
     }
+    cur = p;
     var mins = Math.max(this.elapsed, 1) / 60;
     var gross = this.started && this.elapsed >= 5 ? (this.typedKeystrokes() / 5) / mins : 0;
-    var curWord = tw[cur] || "", target = this.pWords[cur] || "";
+    var curWord = endsSpace ? "" : (tw[tw.length - 1] || ""), target = this.pWords[cur] || "";
     return {
       current: Math.max(cur, 0), states: states, wrongLive: wrong, typedWords: tw.length,
       gross: gross, net: Math.max(0, gross - wrong / mins), curOk: target.indexOf(curWord) === 0,
