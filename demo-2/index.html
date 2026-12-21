@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Alert Typing — सरकारी परीक्षा टाइपिंग अभ्यास</title>
+<meta name="description" content="UPSSSC, SSC, High Court और कोर्ट क्लर्क परीक्षाओं के लिए हिंदी और English टाइपिंग अभ्यास।">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f8fc;--ink:#101828;--mut:#667085;--line:#e6e8f0;--card:#fff;--pri:#4f46e5;--pri2:#6d63ff;--pri-s:#eef0ff;--grn:#12b76a;--red:#f04438;--amb:#f79009}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:Inter,Hind,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.hi,.lang-hi .passage,.lang-hi textarea,.lang-hi .diff{font-family:Hind,Inter,sans-serif}
+a{color:inherit}
+.nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.85);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.nav .in{max-width:1160px;margin:auto;display:flex;align-items:center;gap:22px;padding:12px 22px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:18px;letter-spacing:-.2px}
+.logo img{width:34px;height:34px;border-radius:9px}
+.nav nav{display:flex;gap:18px;font-size:14px;color:var(--mut)}.nav nav a{text-decoration:none}.nav nav a:hover{color:var(--ink)}
+.nav .sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--pri-s);color:var(--pri);font-weight:600;font-size:13px;text-decoration:none}
+.wrap{max-width:1160px;margin:auto;padding:0 22px}
+.hero{padding:54px 0 28px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:44px;line-height:1.12;margin:12px 0 14px;letter-spacing:-1px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--pri),#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);font-size:17px;margin:0 0 22px;max-width:540px}
+.btn{appearance:none;border:0;border-radius:12px;padding:13px 22px;font:inherit;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn-p{background:var(--pri);color:#fff;box-shadow:0 8px 20px -8px rgba(79,70,229,.6)}.btn-p:hover{background:#4338ca}
+.btn-l{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn-l:hover{border-color:#cfd3e0}
+.stats{display:flex;gap:26px;margin-top:26px}.stats b{display:block;font-size:24px}.stats span{color:var(--mut);font-size:13px}
+.mock{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 30px 60px -30px rgba(16,24,40,.25)}
+.mock .bar{display:flex;gap:6px;margin-bottom:14px}.mock .bar i{width:10px;height:10px;border-radius:50%;background:#e4e7ec}
+.mock .ln{height:12px;border-radius:6px;background:#eef0f5;margin:10px 0}.mock .ln.a{background:linear-gradient(90deg,#d1fadf 0 45%,#eef0f5 45%)}
+.mock .row{display:flex;gap:12px;margin-top:18px}.mock .m{flex:1;border:1px solid var(--line);border-radius:14px;padding:12px}.mock .m b{font-size:26px}.mock .m span{display:block;color:var(--mut);font-size:12px}
+section h2{font-size:26px;letter-spacing:-.4px;margin:0 0 6px}.sub{color:var(--mut);margin:0 0 20px}
+.exams{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:40px}
+.ex{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;cursor:pointer;transition:.15s;position:relative}
+.ex:hover{border-color:#c7cbff;transform:translateY(-2px);box-shadow:0 12px 24px -16px rgba(79,70,229,.45)}
+.ex.on{border-color:var(--pri);box-shadow:0 0 0 3px var(--pri-s)}
+.ex .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;margin-bottom:12px}
+.ex h3{margin:0 0 4px;font-size:16px}.ex p{margin:0;color:var(--mut);font-size:13.5px}
+.ex .tags{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}.tag{font-size:12px;padding:3px 8px;border-radius:6px;background:#f2f4f7;color:#475467}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:40px}
+.cfg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cfg label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:#344054}
+select,input[type=number]{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+.seg{display:flex;background:#f2f4f7;border-radius:10px;padding:4px;gap:4px}.seg button{flex:1;border:0;background:transparent;padding:8px 6px;border-radius:8px;font:inherit;font-size:13.5px;font-weight:600;color:var(--mut);cursor:pointer}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(16,24,40,.12)}
+.sw{display:flex;align-items:center;gap:8px;font-size:14px;color:#344054;cursor:pointer}.sw input{accent-color:var(--pri);width:17px;height:17px}
+.cfg-foot{display:flex;gap:18px;align-items:center;margin-top:18px;flex-wrap:wrap}
+.cfg-foot .sp{flex:1}
+.hist{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-bottom:50px}
+.hcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}.hcard b{font-size:22px}.hcard span{display:block;color:var(--mut);font-size:12.5px}
+.empty{color:var(--mut);font-size:14px;padding:16px;border:1px dashed var(--line);border-radius:14px;background:#fff}
+/* test */
+#test,#result{display:none;padding:26px 0 50px}
+.thead{display:flex;align-items:center;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.thead h2{margin:0;font-size:20px}.thead .sp{flex:1}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.met{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}.met span{color:var(--mut);font-size:12.5px;font-weight:500}.met b{display:block;font-size:26px;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.met.time b{color:var(--pri)}.met.low b{color:var(--red)}
+.prog{height:6px;background:#eceef5;border-radius:6px;overflow:hidden;margin-bottom:16px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pri),#a855f7);transition:width .25s}
+.tcard{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.passage{padding:22px 24px;font-size:20px;line-height:2;height:250px;overflow:auto;color:#98a2b3}
+.lang-hi .passage{font-size:22px}
+.w{border-radius:4px;padding:1px 2px;transition:background .1s}.w.ok{color:#101828}.w.bad{color:var(--red);background:#fef3f2}
+.w.cur{color:var(--ink);background:var(--pri-s);box-shadow:inset 0 -2px 0 var(--pri)}.w.cur.warn{background:#fef3f2;box-shadow:inset 0 -2px 0 var(--red)}
+.tarea{border-top:1px solid var(--line);background:#fcfcfe}
+textarea{width:100%;height:150px;border:0;background:transparent;padding:18px 24px;font:inherit;font-size:19px;line-height:1.8;resize:none;outline:none;color:var(--ink)}
+.lang-hi textarea{font-size:21px}
+.tfoot{display:flex;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid var(--line);flex-wrap:wrap}
+.tfoot .hint{flex:1;color:var(--mut);font-size:13.5px}
+/* result */
+.rgrid{display:grid;grid-template-columns:330px 1fr;gap:18px;margin-bottom:18px}
+.gauge{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center}
+.gauge .verdict{display:inline-block;margin-top:10px;padding:6px 14px;border-radius:999px;font-weight:700;font-size:13.5px}
+.v-pass{background:#ecfdf3;color:#027a48}.v-fail{background:#fef3f2;color:#b42318}
+.rcards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.rc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}.rc span{color:var(--mut);font-size:12.5px}.rc b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+.chart{grid-column:1/-1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.chart h4{margin:0 0 8px;font-size:14px}
+.diffcard{background:#fff;border:1px solid var(--line);border-radius:18px}
+.diffcard h3{margin:0;padding:16px 20px;border-bottom:1px solid var(--line);font-size:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.diffcard h3 small{font-weight:500;color:var(--mut);font-size:12.5px}
+.diff{padding:18px 20px;line-height:2.15;font-size:17px;max-height:440px;overflow:auto}
+.lang-hi .diff{font-size:19px}
+.d-ok{color:#344054}.d-sub s,.d-half s{color:#98a2b3}.d-sub b{background:#fee4e2;color:#b42318;padding:1px 5px;border-radius:5px;font-weight:600}
+.d-half b{background:#fef0c7;color:#93370d;padding:1px 5px;border-radius:5px;font-weight:600}.d-del{color:#98a2b3;text-decoration:line-through}
+.d-ins{background:#f4ebff;color:#6941c6;padding:1px 5px;border-radius:5px}
+footer{border-top:1px solid var(--line);background:#fff}footer .in{max-width:1160px;margin:auto;padding:24px 22px;display:flex;gap:20px;justify-content:space-between;color:var(--mut);font-size:13.5px;flex-wrap:wrap}
+@media (max-width:900px){.hero{grid-template-columns:1fr;padding-top:30px}.hero h1{font-size:32px}.mock{display:none}.exams{grid-template-columns:1fr 1fr}.cfg{grid-template-columns:1fr 1fr}.metrics{grid-template-columns:1fr 1fr}.rgrid{grid-template-columns:1fr}.nav nav{display:none}}
+@media (max-width:560px){.exams,.cfg,.rcards{grid-template-columns:1fr}.passage{height:200px}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="in">
+  <a class="logo" href="./"><img src="../assets/logo-mark.png" alt="">Job Alert <span style="color:var(--pri)">Typing</span></a>
+  <nav><a href="#exams">Exams</a><a href="#start">Practice</a><a href="#history">My results</a></nav>
+  <div class="sp"></div><a class="pill" href="../">All demos</a>
+</div></header>
+
+<div id="home">
+<div class="wrap hero">
+  <div>
+    <span class="pill hi">✦ सरकारी परीक्षा टाइपिंग अभ्यास</span>
+    <h1 class="hi">टाइपिंग टेस्ट, <em>असली परीक्षा</em> जैसे माहौल में</h1>
+    <p class="hi">कृतिदेव, मंगल (Inscript) और English, तीनों में अभ्यास करें। हर टेस्ट के बाद Gross और Net speed, पूरी और आधी गलतियाँ और शब्द-दर-शब्द विश्लेषण।</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-p" href="#start">टेस्ट शुरू करें →</a><a class="btn btn-l" href="#exams">परीक्षा चुनें</a></div>
+    <div class="stats"><div><b>3</b><span>Keyboard layouts</span></div><div><b>2–20</b><span>Minute tests</span></div><div><b>Word-level</b><span>Mistake report</span></div></div>
+  </div>
+  <div class="mock" aria-hidden="true">
+    <div class="bar"><i></i><i></i><i></i></div>
+    <div class="ln a"></div><div class="ln" style="width:92%"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:88%"></div>
+    <div class="row"><div class="m"><span>Net speed</span><b>34.6</b></div><div class="m"><span>Accuracy</span><b>96%</b></div><div class="m"><span>Time</span><b>07:42</b></div></div>
+  </div>
+</div>
+
+<section class="wrap" id="exams">
+  <h2>अपनी परीक्षा चुनें</h2><p class="sub hi">कार्ड चुनते ही समय, भाषा और लक्ष्य speed अपने आप सेट हो जाएगी। आप उन्हें बाद में बदल सकते हैं।</p>
+  <div class="exams" id="examGrid"></div>
+</section>
+
+<section class="wrap" id="start">
+  <h2>टेस्ट सेटिंग</h2><p class="sub hi">लक्ष्य speed आपकी अपनी है। आधिकारिक मानक हर परीक्षा की अधिसूचना में देखें।</p>
+  <div class="panel">
+    <div class="cfg">
+      <div style="grid-column:span 2"><label>Language / Layout</label><div class="seg" id="modeSeg"><button data-m="kruti">कृतिदेव</button><button data-m="inscript">मंगल</button><button data-m="en">English</button></div></div>
+      <div><label for="psg">Passage</label><select id="psg"></select></div>
+      <div><label for="dur">Duration</label><select id="dur"><option value="2">2 min</option><option value="5">5 min</option><option value="10">10 min</option><option value="15">15 min</option><option value="20">20 min</option></select></div>
+      <div><label for="target">Target net speed (WPM)</label><input type="number" id="target" min="10" max="120" value="25"></div>
+    </div>
+    <div class="cfg-foot">
+      <label class="sw"><input type="checkbox" id="bs" checked> Backspace</label>
+      <label class="sw"><input type="checkbox" id="hl" checked> Live highlight</label>
+      <span class="sp"></span>
+      <button class="btn btn-p" id="startBtn">Start test →</button>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="history">
+  <h2>मेरे पिछले नतीजे</h2><p class="sub hi">आपके पिछले 8 टेस्ट इसी ब्राउज़र में सेव रहते हैं।</p>
+  <div class="hist" id="hist"></div>
+</section>
+</div>
+
+<!-- TEST -->
+<section class="wrap" id="test">
+  <div class="thead"><span class="pill" id="tMode">—</span><h2 id="tTitle">—</h2><span class="sp"></span><button class="btn btn-l" id="quitBtn">Exit</button><button class="btn btn-p" id="submitBtn">Submit</button></div>
+  <div class="metrics">
+    <div class="met time" id="mTime"><span>Time left</span><b id="timer">10:00</b></div>
+    <div class="met"><span>Speed (gross)</span><b id="mSpeed">0</b></div>
+    <div class="met"><span>Words</span><b id="mWords">0</b></div>
+    <div class="met"><span>Target</span><b id="mTarget">25</b></div>
+  </div>
+  <div class="prog"><i id="prog"></i></div>
+  <div class="tcard">
+    <div class="passage" id="passage"></div>
+    <div class="tarea"><textarea id="ta" placeholder="यहाँ टाइप करें… पहला अक्षर दबाते ही समय शुरू होगा" aria-label="Typing area"></textarea></div>
+    <div class="tfoot"><span class="hint hi" id="hint">पहला अक्षर दबाते ही समय शुरू होगा।</span></div>
+  </div>
+</section>
+
+<!-- RESULT -->
+<section class="wrap" id="result">
+  <div class="thead"><h2>आपका नतीजा</h2><span class="pill" id="rMode">—</span><span class="sp"></span><button class="btn btn-l" id="homeBtn">Home</button><button class="btn btn-p" id="againBtn">Retake</button></div>
+  <div class="rgrid">
+    <div class="gauge"><svg id="gauge" viewBox="0 0 220 140" width="100%"></svg><div><span class="verdict" id="verdict"></span></div></div>
+    <div class="rcards">
+      <div class="rc"><span>Gross speed</span><b id="rGross">0</b></div>
+      <div class="rc"><span>Accuracy</span><b id="rAcc">0%</b></div>
+      <div class="rc"><span>Time taken</span><b id="rTime">0</b></div>
+      <div class="rc"><span>Full mistakes</span><b id="rFull">0</b></div>
+      <div class="rc"><span>Half mistakes</span><b id="rHalf">0</b></div>
+      <div class="rc"><span>Words typed</span><b id="rWords">0</b></div>
+      <div class="chart"><h4>Speed over time (gross WPM)</h4><svg id="spark" viewBox="0 0 600 120" width="100%" height="120" preserveAspectRatio="none"></svg></div>
+    </div>
+  </div>
+  <div class="diffcard"><h3>शब्द-दर-शब्द जाँच <small>लाल = गलत · पीला = आधी गलती · कटा हुआ = छूटा · बैंगनी = अतिरिक्त</small></h3><div class="diff" id="diff"></div></div>
+</section>
+
+<footer><div class="in"><span>© <span id="yr"></span> Job Alert Typing</span><span class="hi">अभ्यास के लिए। आधिकारिक नियम हर परीक्षा की अधिसूचना में देखें।</span></div></footer>
+
+<script src="../shared/passages.js"></script>
+<script src="../shared/typing.js"></script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  $("yr").textContent=new Date().getFullYear();
+  var EXAMS=[
+    {n:"UPSSSC टाइपिंग",d:"कनिष्ठ सहायक जैसी परीक्षाओं का अभ्यास",m:"kruti",t:10,s:25,c:"#eef0ff",i:"📝"},
+    {n:"High Court / Civil Court",d:"कोर्ट क्लर्क और सहायक पदों के लिए",m:"kruti",t:10,s:25,c:"#ecfdf3",i:"⚖️"},
+    {n:"SSC Skill Test",d:"English typing practice",m:"en",t:10,s:35,c:"#fff6ed",i:"⌨️"},
+    {n:"मंगल (Inscript) अभ्यास",d:"यूनिकोड हिंदी टाइपिंग",m:"inscript",t:10,s:25,c:"#fdf2fa",i:"🅰"},
+    {n:"Data Entry",d:"तेज़ और साफ़ English टाइपिंग",m:"en",t:15,s:40,c:"#eff8ff",i:"📊"},
+    {n:"20-Min Endurance",d:"लंबा टेस्ट, बड़ा पैसेज",m:"kruti",t:20,s:30,c:"#f4f3ff",i:"⏱"}];
+  var state={mode:"kruti"};
+  $("examGrid").innerHTML=EXAMS.map(function(e,i){return '<div class="ex" data-i="'+i+'"><div class="ic" style="background:'+e.c+'">'+e.i+'</div><h3 class="hi">'+e.n+'</h3><p class="hi">'+e.d+'</p><div class="tags"><span class="tag">'+JA.MODES[e.m].label.replace("Hindi — ","")+'</span><span class="tag">'+e.t+' min</span><span class="tag">Target '+e.s+' WPM</span></div></div>'}).join("");
+  function setMode(m){state.mode=m;[].forEach.call(document.querySelectorAll("#modeSeg button"),function(b){b.classList.toggle("on",b.dataset.m===m)});
+    var lang=JA.MODES[m].lang;$("psg").innerHTML=JA.passages(lang).map(function(p){return '<option value="'+p.id+'">'+JA.esc(p.title)+"</option>"}).join("")}
+  [].forEach.call(document.querySelectorAll("#modeSeg button"),function(b){b.onclick=function(){setMode(b.dataset.m)}});
+  [].forEach.call(document.querySelectorAll(".ex"),function(c){c.onclick=function(){var e=EXAMS[+c.dataset.i];
+    [].forEach.call(document.querySelectorAll(".ex"),function(x){x.classList.toggle("on",x===c)});
+    setMode(e.m);$("dur").value=e.t;$("target").value=e.s;$("start").scrollIntoView({behavior:"smooth"})}});
+  setMode("kruti");$("dur").value="10";
+  function hist(){var h=[];try{h=JSON.parse(localStorage.getItem("ja2h")||"[]")}catch(e){}return h}
+  function drawHist(){var h=hist();$("hist").innerHTML=h.length?h.map(function(x){return '<div class="hcard"><span>'+x.d+' · '+x.m+'</span><b>'+x.net+' WPM</b><span>Accuracy '+x.acc+'% · '+x.t+' min</span></div>'}).join(""):'<div class="empty hi">अभी कोई टेस्ट नहीं दिया गया। पहला टेस्ट दें, नतीजा यहाँ दिखेगा।</div>'}
+  drawHist();
+  function show(id){["home","test","result"].forEach(function(s){$(s).style.display=s===id?"block":"none"});window.scrollTo(0,0)}
+  var eng,upd,cfg,samples;
+  function begin(){
+    cfg={mode:state.mode,dur:+$("dur").value,target:+$("target").value||25,bs:$("bs").checked,hl:$("hl").checked,psg:$("psg").value};
+    var p=window.JA_PASSAGES.filter(function(x){return x.id===cfg.psg})[0];
+    if(eng)eng.destroy();samples=[];
+    document.body.classList.toggle("lang-hi",JA.MODES[cfg.mode].lang==="hi");
+    $("tMode").textContent=JA.MODES[cfg.mode].label;$("tTitle").textContent=p.title;$("mTarget").textContent=cfg.target;
+    $("timer").textContent=JA.fmtTime(cfg.dur*60);$("mTime").classList.remove("low");$("prog").style.width="0";$("mSpeed").textContent="0";$("mWords").textContent="0";
+    $("hint").textContent="पहला अक्षर दबाते ही समय शुरू होगा।";
+    var lastS=0;
+    eng=new JA.Engine({passage:p.text,mode:cfg.mode,minutes:cfg.dur,backspace:cfg.bs,
+      onStart:function(){$("hint").textContent=cfg.bs?"टेस्ट चल रहा है। Submit दबाकर कभी भी जमा कर सकते हैं।":"टेस्ट चल रहा है। Backspace बंद है।"},
+      onTick:function(left,l){$("timer").textContent=JA.fmtTime(left);$("mTime").classList.toggle("low",left<=60);
+        $("prog").style.width=(100*(1-left/(cfg.dur*60)))+"%";$("mSpeed").textContent=Math.round(l.gross);
+        if(l.elapsed-lastS>=5){lastS=l.elapsed;samples.push([l.elapsed,l.gross])}},
+      onUpdate:function(l){upd(l,cfg.hl);$("mWords").textContent=l.typedWords},
+      onFinish:result});
+    upd=JA.renderPassage($("passage"),eng);eng.attach($("ta"));show("test");upd(eng.live(),cfg.hl);$("passage").scrollTop=0;
+    setTimeout(function(){$("ta").focus()},50);
+  }
+  function gauge(v,target){var max=Math.max(60,Math.ceil(Math.max(v,target)/10)*10+10),a=Math.min(1,v/max),t=Math.min(1,target/max);
+    function pt(f,r){var ang=Math.PI*(1-f);return [110+r*Math.cos(ang),120-r*Math.sin(ang)]}
+    var e=pt(a,90),tp=pt(t,100),tq=pt(t,80),large=0;
+    var col=v>=target?"#12b76a":"#f04438";
+    return '<path d="M20 120 A90 90 0 0 1 200 120" fill="none" stroke="#eceef5" stroke-width="16" stroke-linecap="round"/>'+
+      (v>0?'<path d="M20 120 A90 90 0 '+large+' 1 '+e[0].toFixed(1)+' '+e[1].toFixed(1)+'" fill="none" stroke="'+col+'" stroke-width="16" stroke-linecap="round"/>':'')+
+      '<line x1="'+tq[0]+'" y1="'+tq[1]+'" x2="'+tp[0]+'" y2="'+tp[1]+'" stroke="#101828" stroke-width="3"/>'+
+      '<text x="110" y="100" text-anchor="middle" font-size="36" font-weight="800" fill="#101828" font-family="Inter">'+v.toFixed(1)+'</text>'+
+      '<text x="110" y="122" text-anchor="middle" font-size="12" fill="#667085" font-family="Inter">NET WPM · target '+target+'</text>'}
+  function spark(s){if(s.length<2)return '<text x="300" y="65" text-anchor="middle" fill="#98a2b3" font-size="14" font-family="Inter">ग्राफ़ के लिए कम से कम 10 सेकंड टाइप करें</text>';
+    var mx=Math.max.apply(null,s.map(function(x){return x[1]}))*1.15||1,tm=s[s.length-1][0];
+    var pts=s.map(function(x){return [(x[0]/tm)*590+5,115-(x[1]/mx)*105]});
+    var d="M"+pts.map(function(p){return p[0].toFixed(1)+" "+p[1].toFixed(1)}).join(" L");
+    return '<defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4f46e5" stop-opacity=".25"/><stop offset="1" stop-color="#4f46e5" stop-opacity="0"/></linearGradient></defs><path d="'+d+' L595 120 L5 120Z" fill="url(#g)"/><path d="'+d+'" fill="none" stroke="#4f46e5" stroke-width="2.5" vector-effect="non-scaling-stroke"/>'}
+  function result(r){
+    samples.push([r.elapsed,r.gross]);
+    $("rMode").textContent=JA.MODES[cfg.mode].label;
+    $("gauge").innerHTML=gauge(r.net,cfg.target);
+    var pass=r.net>=cfg.target;$("verdict").className="verdict "+(pass?"v-pass":"v-fail");$("verdict").textContent=pass?"✓ लक्ष्य पूरा":"लक्ष्य से "+(cfg.target-r.net).toFixed(1)+" WPM कम";
+    $("rGross").textContent=r.gross.toFixed(1);$("rAcc").textContent=r.accuracy.toFixed(1)+"%";$("rTime").textContent=JA.fmtTime(r.elapsed);
+    $("rFull").textContent=r.full;$("rHalf").textContent=r.half;$("rWords").textContent=r.typedWords;
+    $("spark").innerHTML=spark(samples);
+    $("diff").innerHTML=r.ops.length?JA.renderDiff(r.ops):"<em>कुछ टाइप नहीं हुआ।</em>";
+    var h=hist();h.unshift({d:new Date().toLocaleDateString("en-IN",{day:"numeric",month:"short"}),m:JA.MODES[cfg.mode].label.replace("Hindi — ",""),net:r.net.toFixed(1),acc:r.accuracy.toFixed(0),t:cfg.dur});
+    localStorage.setItem("ja2h",JSON.stringify(h.slice(0,8)));drawHist();
+    show("result");
+  }
+  $("startBtn").onclick=begin;$("againBtn").onclick=begin;
+  $("homeBtn").onclick=function(){show("home")};
+  $("submitBtn").onclick=function(){if(eng)eng.finish("submit")};
+  $("quitBtn").onclick=function(){if(eng)eng.destroy();show("home")};
+})();
+</script>
+</body>
+</html>
