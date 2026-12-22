@@ -905,7 +905,7 @@
     return n ? out.slice(0, n) : out;
   }
   function resultRows() {
-    var real = attempts().filter(function (a) { return a.exam !== "practice"; }).map(function (a) { var e = exam(a.exam); return { name: a.name, exam: (e ? e.name : "") + " · " + LAYOUT[a.layout], g: a.gross, n: a.net, id: a.id, ex: a.exam }; });
+    var real = attempts().filter(function (a) { return a.exam !== "practice" && !a.sample; }).map(function (a) { var e = exam(a.exam); return { name: a.name, exam: (e ? e.name : "") + " · " + LAYOUT[a.layout], g: a.gross, n: a.net, id: a.id, ex: a.exam }; });
     var smp = SAMPLE_RESULTS.map(function (r) { var e = exam(r[1]); return { name: r[0], exam: e.name + " · " + LAYOUT[r[2]], g: r[3], n: r[4], sample: true, ex: r[1] }; });
     return real.concat(smp);
   }

@@ -9,7 +9,7 @@
 <link rel="icon" href="../assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../shared/ui.css?v=10">
+<link rel="stylesheet" href="../shared/ui.css?v=11">
 <style>
 :root{
   --font:Inter,"Noto Sans Devanagari",system-ui,sans-serif;--font-head:Inter,"Noto Sans Devanagari",sans-serif;--font-hi:"Noto Sans Devanagari",sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace;
@@ -37,6 +37,8 @@ h1,h2,h3{letter-spacing:-.01em}
 .s-hdr .ubtn.user{background:rgba(255,255,255,.14);border-radius:999px}.s-hdr .ubtn .av{background:var(--yellow);color:#14213d}
 .s-hdr .iconbtn{background:transparent;border-color:rgba(255,255,255,.4);color:#fff}
 .drawer nav a.active{background:var(--brand-soft)}
+.drawer{box-shadow:none}body.menu-open .drawer{box-shadow:20px 0 60px -20px rgba(0,0,0,.4)}
+body{overflow-x:clip}
 /* hero */
 .s-hero{padding:56px 0 40px}
 .s-hero-in{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
@@ -65,6 +67,7 @@ h1,h2,h3{letter-spacing:-.01em}
 .s-perf h2{font-size:clamp(24px,2.6vw,32px);font-weight:600}.s-perf p{color:var(--muted);border-bottom:1px solid #c9dcff;padding-bottom:16px;margin-bottom:18px}
 .rt .table th{text-transform:none;letter-spacing:0;font-size:13px;color:var(--text);border-bottom:2px solid var(--blue)}
 .rt tr.sample td{color:#3d4964}.smp-t{font-style:normal;font-size:10.5px;color:var(--muted);border:1px solid var(--line);padding:0 6px;border-radius:99px}
+.rt{overflow-x:auto}.xgrid>*,.s-perf>*,.s-hero-in>*{min-width:0}
 .rt-pg{display:flex;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 .s-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .s-tile{display:flex;flex-direction:column;gap:6px;padding:20px;border:1.5px solid #c9dcff;border-radius:14px;color:var(--text)}
@@ -95,10 +98,10 @@ h1,h2,h3{letter-spacing:-.01em}
 </style>
 </head>
 <body>
-<script src="../shared/passages.js?v=10"></script>
-<script src="../shared/typing.js?v=10"></script>
-<script src="../shared/mocks.js?v=10"></script>
-<script src="../shared/app.js?v=10"></script>
+<script src="../shared/passages.js?v=11"></script>
+<script src="../shared/typing.js?v=11"></script>
+<script src="../shared/mocks.js?v=11"></script>
+<script src="../shared/app.js?v=11"></script>
 <script>JASite.init({ns:"s1",simple:true,theme:"light",brand:{name:"Job Alert Typing"}});</script>
 </body>
 </html>
