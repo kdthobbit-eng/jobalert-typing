@@ -275,7 +275,7 @@
     return '<a class="card exam-card" href="#/exam/' + e.id + '"><span class="ec-ic">' + ic(e.icon) + '</span><div class="ec-tx"><b>' + esc(e.name) + "</b><small>" + esc(e.en) + '</small></div><div class="ec-meta"><span>' + ic("layers") + c + " टेस्ट</span><span>" + ic("clock") + e.min + ' मिनट</span></div><div class="ec-tags">' + e.layouts.map(function (l) { return '<i class="lt lt-' + l + '">' + LAYOUT[l] + "</i>"; }).join("") + '</div><span class="ec-go">' + ic("arrow") + "</span></a>";
   }
   function mockCard(m) {
-    var done = mockAttempts().filter(function (a) { return a.mock === m.id; }).sort(function (a, b) { return b.score - a.score; })[0];
+    var u1 = user(), done = mockAttempts().filter(function (a) { return a.mock === m.id && (u1 ? a.user === u1.id : !a.user); }).sort(function (a, b) { return b.score - a.score; })[0];
     return '<a class="card mock-card" href="#/mock/' + m.id + '"><div class="mc-top"><span class="ec-ic">' + ic("clip") + '</span><span class="pill">' + esc(m.tag || "मॉक") + "</span></div><b>" + esc(m.title) + "</b><small>" + esc(m.en || "") + '</small><div class="mc-meta"><span>' + ic("file") + m.qs.length + " प्रश्न</span><span>" + ic("clock") + m.min + " मिनट</span><span>" + ic("target") + (m.qs.length * m.plus) + " अंक</span></div>" +
       (done ? '<div class="mc-best">आपका best: <b>' + f2(done.score) + "/" + done.max + "</b> · AIR " + inr(mockRank(done).rank) + "*</div>" : '<div class="mc-free">' + ic("play") + " मुफ़्त · अभी दें</div>") + "</a>";
   }
@@ -533,7 +533,7 @@
 
   /* ---------- mock tests ---------- */
   VIEWS.mocks = function () {
-    var ms = mocks(), at = mockAttempts();
+    var ms = mocks(), u0 = user(), at = mockAttempts().filter(function (x) { return u0 ? x.user === u0.id : !x.user; });
     html('<div class="hub-hero card mk"><div><span class="kicker">मॉक टेस्ट</span><h1>असली परीक्षा जैसा मॉक, हर टेस्ट पर All India Rank</h1><p>टाइमर, प्रश्न पैलेट, Mark for Review, नेगेटिव मार्किंग और प्रश्न-वार समीक्षा।</p></div><div class="hub-stats"><div><b>' + ms.length + "</b><span>मॉक</span></div><div><b>" + ms.reduce(function (s, m) { return s + m.qs.length; }, 0) + "</b><span>प्रश्न</span></div><div><b>" + at.length + "</b><span>आपके प्रयास</span></div></div></div>" +
       '<div class="grid g4 sec">' + ms.map(mockCard).join("") + "</div>" +
       (at.length ? '<div class="sec"><div class="sec-head"><h2>आपके पिछले मॉक</h2></div>' + mockTable(at.slice(0, 5)) + "</div>" : ""));
