@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="hi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Job Alert Typing · सरकारी परीक्षा हिंदी और English टाइपिंग टेस्ट</title>
+<meta name="description" content="Job Alert Typing: सरकारी परीक्षाओं के लिए हिंदी (कृतिदेव, मंगल) और English टाइपिंग टेस्ट, परीक्षा-वार रिज़ल्ट और रैंक।">
+<meta name="theme-color" content="#1565ff">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/ui.css?v=10">
+<style>
+:root{
+  --font:Inter,"Noto Sans Devanagari",system-ui,sans-serif;--font-head:Inter,"Noto Sans Devanagari",sans-serif;--font-hi:"Noto Sans Devanagari",sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace;
+  --bg:#ffffff;--surface:#ffffff;--surface2:#f3f7ff;--line:#dfe7f5;--text:#14213d;--muted:#5b6782;
+  --blue:#1565ff;--blue-d:#0b4fd6;--yellow:#ffc727;--sky:#e3eeff;
+  --brand:#1565ff;--brand-ink:#fff;--brand-soft:#e8f0ff;--grad:#1565ff;
+  --ok:#12a150;--ok-soft:#e5f7ec;--bad:#e5383b;--warn:#f0a500;
+  --radius:12px;--rb:8px;--rb-lg:8px;--shadow:0 1px 2px rgba(20,33,61,.06);--shadow-lg:0 10px 24px -14px rgba(20,33,61,.3);
+  --hub-bg:var(--sky);--hub-ink:var(--text);--hub-mut:var(--muted);
+}
+body{font-size:15px;background:#fff}
+h1,h2,h3{letter-spacing:-.01em}
+.btn{border-radius:8px;font-weight:600}
+.btn-p{background:var(--yellow);color:#14213d;box-shadow:none;border:1px solid #e9b10f}.btn-p:hover{filter:brightness(.97);box-shadow:none}
+.btn-g{border-color:#c9d6ee}
+.s-yellow{background:var(--yellow);color:#14213d;border:0;box-shadow:inset 0 -4px 0 #d9a400}
+.s-blue{background:var(--blue);color:#fff}.s-blue:hover{background:var(--blue-d)}
+/* header */
+.s-hdr{background:var(--blue);border:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+.s-hdr .hdr-in{height:62px}
+.s-hdr .logo{color:#fff}.s-hdr .logo img{width:34px;height:34px;border-radius:9px;box-shadow:none}.s-hdr .logo b{font-size:19px;font-weight:700}
+.s-hdr .nav{margin:0 auto}.s-hdr .nav a{color:#dbe7ff;font-weight:500;font-size:14.5px;border-radius:6px}
+.s-hdr .nav a:hover{color:#fff;background:rgba(255,255,255,.12)}.s-hdr .nav a.active{color:#fff;background:none;font-weight:700;box-shadow:inset 0 -2px 0 var(--yellow);border-radius:0}
+.s-hdr .ubtn{background:none;border:0;color:#fff;font-weight:600}.s-hdr .ubtn.solid{background:var(--yellow);color:#14213d;border-radius:999px;padding:8px 16px}
+.s-hdr .ubtn.user{background:rgba(255,255,255,.14);border-radius:999px}.s-hdr .ubtn .av{background:var(--yellow);color:#14213d}
+.s-hdr .iconbtn{background:transparent;border-color:rgba(255,255,255,.4);color:#fff}
+.drawer nav a.active{background:var(--brand-soft)}
+/* hero */
+.s-hero{padding:56px 0 40px}
+.s-hero-in{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.s-hero h1{font-size:clamp(30px,3.6vw,46px);font-weight:800;line-height:1.2;margin-bottom:16px}
+.s-hero p{color:#3d4964;font-size:16px;max-width:560px;line-height:1.7}
+.s-cta{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:22px}
+.s-link{color:#14213d;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.s-art{width:100%;max-width:440px;justify-self:center}
+/* sections */
+.s-sec{margin-top:54px}
+.s-head{text-align:center;margin-bottom:26px}.s-head small,.s-pagehead small{display:block;text-transform:uppercase;letter-spacing:.12em;font-size:12px;color:var(--muted);margin-bottom:4px}
+.s-head h2{font-size:clamp(24px,2.8vw,34px);font-weight:600}
+.s-pagehead{text-align:center;margin:6px 0 22px}.s-pagehead h1{font-weight:700}
+/* exam cards */
+.xgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.xc{display:flex;flex-direction:column;gap:6px;padding:16px 16px 14px;background:var(--sky);border:1px solid #c9dcff;border-radius:14px;color:var(--text);transition:transform .15s,box-shadow .15s}
+.xc:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.xc-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.xc-top small{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xc b{font-size:16px;line-height:1.35}.xc p{margin:0;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xc-k{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin:6px 0 4px}
+.xc-go{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;background:var(--yellow);color:#14213d;font-weight:700;font-size:13px;padding:6px 14px;border-radius:6px;border:1px solid #e9b10f}
+.xc-all{background:var(--blue);border-color:var(--blue);color:#fff;justify-content:center;align-items:center;text-align:center;min-height:150px}.xc-all b{font-size:22px}.xc-all span{display:flex;gap:6px;align-items:center;opacity:.9}
+.lt{background:#fff}
+/* performance */
+.s-perf{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;align-items:center}
+.s-perf h2{font-size:clamp(24px,2.6vw,32px);font-weight:600}.s-perf p{color:var(--muted);border-bottom:1px solid #c9dcff;padding-bottom:16px;margin-bottom:18px}
+.rt .table th{text-transform:none;letter-spacing:0;font-size:13px;color:var(--text);border-bottom:2px solid var(--blue)}
+.rt tr.sample td{color:#3d4964}.smp-t{font-style:normal;font-size:10.5px;color:var(--muted);border:1px solid var(--line);padding:0 6px;border-radius:99px}
+.rt-pg{display:flex;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.s-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.s-tile{display:flex;flex-direction:column;gap:6px;padding:20px;border:1.5px solid #c9dcff;border-radius:14px;color:var(--text)}
+.s-tile:hover{border-color:var(--blue)}.s-tile>.ic{width:28px;height:28px;color:var(--blue)}.s-tile b{font-size:17px}.s-tile p{margin:0;color:var(--muted);font-size:14px}
+.s-why{padding:0 10px}.s-why h3{font-size:22px;text-transform:uppercase;letter-spacing:.02em}.s-why ol{padding-left:20px;margin:0;line-height:1.9;color:#26324d}
+.s-filter{display:flex;gap:10px;flex-wrap:wrap;padding:12px;margin-bottom:10px}
+.s-filter input,.s-filter select{font:inherit;padding:10px 12px;border:1px solid #c9d6ee;border-radius:8px;background:#fff;color:var(--text);flex:1;min-width:180px}
+/* footer */
+.s-ftr{background:var(--blue);color:#dbe7ff;margin-top:64px}
+.s-ftr-in{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px;padding-top:38px;padding-bottom:26px}
+.s-flogo{display:inline-block;color:#fff;font-size:22px;font-weight:700;border:1.5px solid #fff;padding:4px 12px;margin-bottom:10px}
+.s-ftr h4{color:#fff;font-size:13px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.s-ftr a:not(.s-flogo){display:block;color:#dbe7ff;padding:3px 0;font-size:14px}.s-ftr a:hover{color:#fff}.s-ftr p{font-size:14px;max-width:300px}
+.s-ftr-bot{border-top:1px solid rgba(255,255,255,.25);padding-top:14px;padding-bottom:18px;font-size:13px}
+/* inner pages: flatter */
+.card{box-shadow:none}
+.ec-ic,.lesson .num,.av{background:var(--blue);color:#fff}
+.res-main{background:var(--blue)}.res-main.fail{background:#3d4964}
+.hub-hero{background:var(--sky);border-color:#c9dcff}.hub-hero .lay-card.on{border-color:var(--blue)}.hub-hero .lay-card.on b{background:var(--blue);color:#fff}
+.dash-hero{background:var(--sky)}
+.auth-side{background:var(--blue);color:#fff}.auth-side .ticks .ic{color:var(--yellow);background:rgba(255,255,255,.15)}
+.t-timer{background:var(--sky)}.kpi b,.tp-stats b{font-family:var(--font)}
+.page{padding-top:28px}
+.pill-btn{border-radius:999px}
+@media (max-width:1180px){.s-hdr .nav{display:none}.xgrid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:900px){.s-hero-in,.s-perf{grid-template-columns:1fr}.s-hero{text-align:center}.s-hero p{margin:0 auto}.s-cta{justify-content:center}.s-art{max-width:340px}.xgrid{grid-template-columns:repeat(2,1fr)}.s-tiles{grid-template-columns:1fr}.s-ftr-in{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.s-hero{padding:30px 0 10px}.s-hero h1{font-size:30px}.xgrid{gap:10px}.xc{padding:12px}.xc b{font-size:14.5px}.xc-top small{display:none}.xc-all{min-height:120px}.s-sec{margin-top:38px}.s-ftr{margin-bottom:0}.s-hdr .ubtn.solid{padding:7px 12px}}
+</style>
+</head>
+<body>
+<script src="../shared/passages.js?v=10"></script>
+<script src="../shared/typing.js?v=10"></script>
+<script src="../shared/mocks.js?v=10"></script>
+<script src="../shared/app.js?v=10"></script>
+<script>JASite.init({ns:"s1",simple:true,theme:"light",brand:{name:"Job Alert Typing"}});</script>
+</body>
+</html>
