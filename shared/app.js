@@ -697,7 +697,7 @@
     var lessons = get("lessons", {}), today = new Date().toDateString();
     var tToday = list.some(function (a) { return new Date(a.at).toDateString() === today; }), mToday = ml.some(function (a) { return new Date(a.at).toDateString() === today; });
     var days = {}; list.concat(ml).forEach(function (a) { days[new Date(a.at).toDateString()] = 1; });
-    var streak = 0, d = new Date(); while (days[d.toDateString()]) { streak++; d.setDate(d.getDate() - 1); }
+    var streak = 0, d = new Date(); if (!days[d.toDateString()]) d.setDate(d.getDate() - 1); while (days[d.toDateString()]) { streak++; d.setDate(d.getDate() - 1); }
     var trend = list.slice(0, 10).reverse().map(function (a) { return a.net; });
     var goalPct = ((tToday ? 1 : 0) + (mToday ? 1 : 0)) * 50;
     html('<div class="dash-hero card"><div class="dh-l"><span class="av big">' + esc(u.name.charAt(0)) + '</span><div><small>नमस्ते,</small><h1>' + esc(u.name) + "</h1><p>" + (u.admin ? '<span class="badge">Admin</span> <a class="lnk" href="#/admin">Admin Panel ' + ic("arrow") + "</a>" : (u.id === "demo-student" ? "डेमो खाता: दिखाने के लिए कुछ नमूना नतीजे पहले से भरे हैं।" : "आज का अभ्यास पूरा करें और अपनी रैंक सुधारें।")) + '</p></div></div><div class="dh-goal"><div class="ring" style="--p:' + goalPct + '"><b>' + goalPct + '%</b></div><div><b>आज का लक्ष्य</b><span class="' + (tToday ? "ok" : "") + '">' + ic("check") + " 1 टाइपिंग टेस्ट</span><span class=\"" + (mToday ? "ok" : "") + '">' + ic("check") + ' 1 मॉक टेस्ट</span></div></div><button class="btn btn-g sm" id="out">' + ic("logout") + " Logout</button></div>" +
