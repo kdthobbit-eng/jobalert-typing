@@ -11,7 +11,7 @@
     keyboard: '<rect x="2" y="6" width="20" height="12" rx="2.5"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',
     clip: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h4"/>',
     brief: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',
-    book: '<path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5A2.5 2.5 0 0 0 4 21.5 2.5 2.5 0 0 1 6.5 19H20"/>',
+    book: '<path d="M2 5h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/>',
     trophy: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
     user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
     bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21a2 2 0 0 0 4 0"/>',
@@ -172,6 +172,7 @@
   function dayIndex() { var d = new Date(); return Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5); }
   function fmtDate(iso) { try { return new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }); } catch (e) { return iso; } }
   function n2(x) { return (Math.round(x * 10) / 10).toFixed(1); }
+  function f2(x) { return String(Math.round(x * 100) / 100); }
   function inr(n) { return n.toLocaleString("en-IN"); }
 
   /* demo All India Rank: normal model over a sample pool (clearly labelled as demo) */
@@ -276,7 +277,7 @@
   function mockCard(m) {
     var done = mockAttempts().filter(function (a) { return a.mock === m.id; }).sort(function (a, b) { return b.score - a.score; })[0];
     return '<a class="card mock-card" href="#/mock/' + m.id + '"><div class="mc-top"><span class="ec-ic">' + ic("clip") + '</span><span class="pill">' + esc(m.tag || "मॉक") + "</span></div><b>" + esc(m.title) + "</b><small>" + esc(m.en || "") + '</small><div class="mc-meta"><span>' + ic("file") + m.qs.length + " प्रश्न</span><span>" + ic("clock") + m.min + " मिनट</span><span>" + ic("target") + (m.qs.length * m.plus) + " अंक</span></div>" +
-      (done ? '<div class="mc-best">आपका best: <b>' + n2(done.score) + "/" + done.max + "</b> · AIR " + inr(mockRank(done).rank) + "*</div>" : '<div class="mc-free">' + ic("play") + " मुफ़्त · अभी दें</div>") + "</a>";
+      (done ? '<div class="mc-best">आपका best: <b>' + f2(done.score) + "/" + done.max + "</b> · AIR " + inr(mockRank(done).rank) + "*</div>" : '<div class="mc-free">' + ic("play") + " मुफ़्त · अभी दें</div>") + "</a>";
   }
   function historyTable(list) {
     if (!list.length) return '<div class="empty">' + ic("keyboard") + '<p>अभी कोई टाइपिंग टेस्ट नहीं दिया।</p><a class="btn btn-p sm" href="#/typing">पहला टेस्ट दें</a></div>';
@@ -286,7 +287,7 @@
   function mockTable(list) {
     if (!list.length) return '<div class="empty">' + ic("clip") + '<p>अभी कोई मॉक टेस्ट नहीं दिया।</p><a class="btn btn-p sm" href="#/mocks">मॉक टेस्ट दें</a></div>';
     return '<div class="card table-wrap"><table class="table"><thead><tr><th>तारीख</th><th>मॉक</th><th>स्कोर</th><th>सही / गलत</th><th>AIR*</th><th></th></tr></thead><tbody>' +
-      list.map(function (a) { return "<tr><td>" + fmtDate(a.at) + "</td><td>" + esc(a.title) + "</td><td><b>" + n2(a.score) + "</b>/" + a.max + "</td><td>" + a.right + " / " + a.wrong + "</td><td>" + inr(mockRank(a).rank) + '</td><td><a class="lnk" href="#/mockresult/' + a.id + '">देखें ' + ic("chev") + "</a></td></tr>"; }).join("") + "</tbody></table></div>";
+      list.map(function (a) { return "<tr><td>" + fmtDate(a.at) + "</td><td>" + esc(a.title) + "</td><td><b>" + f2(a.score) + "</b>/" + a.max + "</td><td>" + a.right + " / " + a.wrong + "</td><td>" + inr(mockRank(a).rank) + '</td><td><a class="lnk" href="#/mockresult/' + a.id + '">देखें ' + ic("chev") + "</a></td></tr>"; }).join("") + "</tbody></table></div>";
   }
   function spark(vals, labels) {
     vals = vals.filter(function (v) { return v != null; });
@@ -456,7 +457,7 @@
     var preset = flag && flag.charAt(0) === "m" ? +flag.slice(1) : t.min;
     html(head("टेस्ट निर्देश", "", '<a href="#/">होम</a> / <a href="#/typing">टाइपिंग</a> / ' + (e.hidden ? "फ्री प्रैक्टिस" : '<a href="#/exam/' + e.id + '">' + esc(e.name) + "</a>")) +
       '<div class="grid g2 pre"><div class="card pad"><span class="kicker">' + esc(e.name) + "</span><h2>" + esc(t.title) + '</h2><div class="kv"><span>लेआउट</span><b>' + LAYOUT_FULL[t.layout] + "</b><span>शब्द</span><b>" + t.words + "</b><span>अभ्यर्थी</span><b>" + esc(u ? u.name : "Guest") + "</b></div>" +
-      '<label class="field"><span>समय</span><div class="seg" id="durSeg">' + [2, 5, 10, 15, 20].map(function (m) { return '<button type="button" data-m="' + m + '" class="' + (m === preset ? "on" : "") + '">' + m + " मि.</button>"; }).join("") + "</div></label>" +
+      '<div class="field"><span>समय</span><div class="seg" id="durSeg">' + [2, 5, 10, 15, 20].map(function (m) { return '<button type="button" data-m="' + m + '" class="' + (m === preset ? "on" : "") + '">' + m + " मि.</button>"; }).join("") + "</div></div>" +
       '<label class="switch"><input type="checkbox" id="bs"' + (prefs.bs ? " checked" : "") + '><i></i><span>Backspace चालू</span></label><label class="switch"><input type="checkbox" id="hl"' + (prefs.hl ? " checked" : "") + "><i></i><span>टाइप करते समय सही/गलत रंग</span></label>" +
       (u ? "" : '<p class="muted small">' + ic("lock") + ' Login करेंगे तो नतीजा आपके नाम से सेव होगा और Leaderboard में आएगा। <a href="#/login">Login</a></p>') +
       '<button class="btn btn-p lg block" id="go">' + ic("play") + " टेस्ट शुरू करें</button></div>" +
@@ -518,12 +519,12 @@
     var e = exam(a.exam), tgt = e ? e.target[langOf(a.layout)] : 25, pass = a.net >= tgt, r = typingRank(a);
     var TY = { sub: "गलत शब्द", half: "आधी गलती", del: "छूटा शब्द", ins: "अतिरिक्त शब्द" };
     var ml = JA.mistakeList(a.ops, 80);
-    var again = a.test === "custom" ? "#/custom" : "#/test/" + encodeURIComponent(a.test);
+    var again = a.test === "custom" ? "#/custom" : "#/test/" + encodeURIComponent(a.test) + (a.exam === "practice" ? "/m" + a.min : "");
     html(head("टेस्ट रिज़ल्ट", esc(a.title) + " · " + LAYOUT_FULL[a.layout] + " · " + fmtDate(a.at), '<a href="#/">होम</a> / <a href="#/dashboard">डैशबोर्ड</a> / रिज़ल्ट', '<div class="ph-act"><a class="btn btn-p" href="' + again + '">' + ic("refresh") + ' फिर से दें</a><button class="btn btn-g" onclick="window.print()">' + ic("printer") + " PDF</button></div>") +
       '<div class="res-grid"><div class="card res-main ' + (pass ? "pass" : "fail") + '"><span>Net speed</span><b>' + n2(a.net) + "</b><small>WPM</small><em>" + (pass ? ic("check") + " लक्ष्य " + tgt + " WPM पूरा" : "लक्ष्य " + tgt + " WPM से " + (tgt - a.net).toFixed(1) + " कम") + "</em></div>" +
       rankCard(r) +
       '<div class="kpis"><div class="card kpi"><span>Gross speed</span><b>' + n2(a.gross) + '</b></div><div class="card kpi"><span>Accuracy</span><b>' + n2(a.acc) + '%</b></div><div class="card kpi"><span>समय</span><b>' + JA.fmtTime(a.elapsed) + '</b></div><div class="card kpi"><span>पूरी गलती</span><b>' + a.full + '</b></div><div class="card kpi"><span>आधी गलती</span><b>' + a.half + '</b></div><div class="card kpi"><span>Error %</span><b>' + n2(a.errPct) + "</b></div></div></div>" +
-      '<div class="grid g2"><div class="card pad"><h2>पूरा विवरण</h2><table class="table kvt"><tr><th>अभ्यर्थी</th><td>' + esc(a.name) + "</td></tr><tr><th>परीक्षा</th><td>" + esc(e ? e.name : "") + "</td></tr><tr><th>कुल keystrokes</th><td>" + a.ks + "</td></tr><tr><th>टाइप शब्द</th><td>" + a.words + "</td></tr><tr><th>सही शब्द</th><td>" + a.correct + "</td></tr><tr><th>गलत / छूटे / अतिरिक्त</th><td>" + a.wrong + " / " + a.omitted + " / " + a.extra + "</td></tr><tr><th>Backspace</th><td>" + a.bsp + " बार</td></tr><tr><th>जमा हुआ</th><td>" + (a.reason === "time" ? "समय पूरा होने पर" : "Submit से") + "</td></tr></table></div>" +
+      '<div class="grid g2 top"><div class="card pad"><h2>पूरा विवरण</h2><table class="table kvt"><tr><th>अभ्यर्थी</th><td>' + esc(a.name) + "</td></tr><tr><th>परीक्षा</th><td>" + esc(e ? e.name : "") + "</td></tr><tr><th>कुल keystrokes</th><td>" + a.ks + "</td></tr><tr><th>टाइप शब्द</th><td>" + a.words + "</td></tr><tr><th>सही शब्द</th><td>" + a.correct + "</td></tr><tr><th>गलत / छूटे / अतिरिक्त</th><td>" + a.wrong + " / " + a.omitted + " / " + a.extra + "</td></tr><tr><th>Backspace</th><td>" + a.bsp + " बार</td></tr><tr><th>जमा हुआ</th><td>" + (a.reason === "time" ? "समय पूरा होने पर" : "Submit से") + "</td></tr></table></div>" +
       '<div class="card pad"><h2>Speed ग्राफ़</h2>' + spark((a.samples || []).filter(function (s) { return s[0] > 0; }).map(function (s) { return s[1]; }), ["0:00", JA.fmtTime(a.elapsed)]) + "</div></div>" +
       '<div class="card"><div class="card-h"><h2>शब्द-दर-शब्द जाँच</h2><div class="legend"><i class="l-sub"></i>गलत <i class="l-half"></i>आधी <i class="l-del"></i>छूटा <i class="l-ins"></i>अतिरिक्त</div></div><div class="diff lang-' + langOf(a.layout) + '">' + (a.ops.length ? JA.renderDiff(a.ops) : "<em>कुछ टाइप नहीं हुआ।</em>") + "</div></div>" +
       '<div class="card table-wrap"><div class="card-h"><h2>गलतियों की सूची</h2></div><table class="table lang-' + langOf(a.layout) + '"><thead><tr><th>#</th><th>होना था</th><th>टाइप हुआ</th><th>प्रकार</th></tr></thead><tbody>' +
@@ -592,8 +593,8 @@
     var a = mockAttempts().filter(function (x) { return x.id === id; })[0]; if (!a) return VIEWS.notfound();
     var m = mock(a.mock), r = mockRank(a), att = a.right + a.wrong;
     html(head("मॉक रिज़ल्ट", esc(a.title) + " · " + fmtDate(a.at), '<a href="#/">होम</a> / <a href="#/mocks">मॉक टेस्ट</a> / रिज़ल्ट', '<div class="ph-act"><a class="btn btn-p" href="#/mock/' + a.mock + '">' + ic("refresh") + ' फिर से दें</a><button class="btn btn-g" onclick="window.print()">' + ic("printer") + " PDF</button></div>") +
-      '<div class="res-grid"><div class="card res-main pass"><span>आपका स्कोर</span><b>' + n2(a.score) + "</b><small>/ " + a.max + " अंक</small><em>" + ic("clock") + " " + JA.fmtTime(a.secs) + " में</em></div>" + rankCard(r) +
-      '<div class="kpis"><div class="card kpi ok"><span>सही</span><b>' + a.right + '</b></div><div class="card kpi bad"><span>गलत</span><b>' + a.wrong + '</b></div><div class="card kpi"><span>छोड़े</span><b>' + a.skip + '</b></div><div class="card kpi"><span>Accuracy</span><b>' + (att ? Math.round(a.right * 100 / att) : 0) + '%</b></div><div class="card kpi"><span>नेगेटिव</span><b>−' + n2(a.wrong * (m ? m.minus : 0)) + '</b></div><div class="card kpi"><span>प्रयास</span><b>' + att + "/" + (att + a.skip) + "</b></div></div></div>" +
+      '<div class="res-grid"><div class="card res-main pass"><span>आपका स्कोर</span><b>' + f2(a.score) + "</b><small>/ " + a.max + " अंक</small><em>" + ic("clock") + " " + JA.fmtTime(a.secs) + " में</em></div>" + rankCard(r) +
+      '<div class="kpis"><div class="card kpi ok"><span>सही</span><b>' + a.right + '</b></div><div class="card kpi bad"><span>गलत</span><b>' + a.wrong + '</b></div><div class="card kpi"><span>छोड़े</span><b>' + a.skip + '</b></div><div class="card kpi"><span>Accuracy</span><b>' + (att ? Math.round(a.right * 100 / att) : 0) + '%</b></div><div class="card kpi"><span>नेगेटिव</span><b>−' + f2(a.wrong * (m ? m.minus : 0)) + '</b></div><div class="card kpi"><span>प्रयास</span><b>' + att + "/" + (att + a.skip) + "</b></div></div></div>" +
       (m ? '<div class="card"><div class="card-h"><h2>प्रश्न-वार समीक्षा</h2><div class="legend"><i class="l-ok"></i>सही <i class="l-sub"></i>गलत <i class="l-skip"></i>छोड़ा</div></div><div class="review">' + m.qs.map(function (q, i) {
         var y = a.ans[i], st = y == null ? "skip" : y === q[2] ? "ok" : "bad";
         return '<div class="rq rq-' + st + '"><div class="rq-h"><span>Q' + (i + 1) + "</span><b>" + esc(q[0]) + '</b></div><div class="rq-o">' + q[1].map(function (o, k) { return '<span class="' + (k === q[2] ? "c" : k === y ? "w" : "") + '"><i>' + "ABCD"[k] + "</i>" + esc(o) + "</span>"; }).join("") + "</div></div>";
@@ -699,10 +700,10 @@
     var streak = 0, d = new Date(); while (days[d.toDateString()]) { streak++; d.setDate(d.getDate() - 1); }
     var trend = list.slice(0, 10).reverse().map(function (a) { return a.net; });
     var goalPct = ((tToday ? 1 : 0) + (mToday ? 1 : 0)) * 50;
-    html('<div class="dash-hero card"><div class="dh-l"><span class="av big">' + esc(u.name.charAt(0)) + '</span><div><small>नमस्ते,</small><h1>' + esc(u.name) + "</h1><p>" + (u.admin ? '<span class="badge">Admin</span> <a class="lnk" href="#/admin">Admin Panel ' + ic("arrow") + "</a>" : "आज का अभ्यास पूरा करें और अपनी रैंक सुधारें।") + '</p></div></div><div class="dh-goal"><div class="ring" style="--p:' + goalPct + '"><b>' + goalPct + '%</b></div><div><b>आज का लक्ष्य</b><span class="' + (tToday ? "ok" : "") + '">' + ic("check") + " 1 टाइपिंग टेस्ट</span><span class=\"" + (mToday ? "ok" : "") + '">' + ic("check") + ' 1 मॉक टेस्ट</span></div></div><button class="btn btn-g sm" id="out">' + ic("logout") + " Logout</button></div>" +
+    html('<div class="dash-hero card"><div class="dh-l"><span class="av big">' + esc(u.name.charAt(0)) + '</span><div><small>नमस्ते,</small><h1>' + esc(u.name) + "</h1><p>" + (u.admin ? '<span class="badge">Admin</span> <a class="lnk" href="#/admin">Admin Panel ' + ic("arrow") + "</a>" : (u.id === "demo-student" ? "डेमो खाता: दिखाने के लिए कुछ नमूना नतीजे पहले से भरे हैं।" : "आज का अभ्यास पूरा करें और अपनी रैंक सुधारें।")) + '</p></div></div><div class="dh-goal"><div class="ring" style="--p:' + goalPct + '"><b>' + goalPct + '%</b></div><div><b>आज का लक्ष्य</b><span class="' + (tToday ? "ok" : "") + '">' + ic("check") + " 1 टाइपिंग टेस्ट</span><span class=\"" + (mToday ? "ok" : "") + '">' + ic("check") + ' 1 मॉक टेस्ट</span></div></div><button class="btn btn-g sm" id="out">' + ic("logout") + " Logout</button></div>" +
       '<div class="grid g6 kpis"><div class="card kpi"><span>टाइपिंग टेस्ट</span><b>' + list.length + '</b></div><div class="card kpi"><span>Best net speed</span><b>' + (best ? n2(best.net) : "—") + '</b></div><div class="card kpi"><span>औसत speed</span><b>' + (list.length ? n2(avg) : "—") + '</b></div><div class="card kpi"><span>मॉक दिए</span><b>' + ml.length + '</b></div><div class="card kpi"><span>Best AIR*</span><b>' + (best ? "#" + inr(typingRank(best).rank) : "—") + '</b></div><div class="card kpi"><span>' + ic("flame") + ' Streak</span><b>' + streak + " दिन</b></div></div>" +
       '<div class="grid g2-1"><div class="card pad"><div class="sec-head sm"><h2>Net speed प्रगति</h2><span class="muted small">पिछले ' + trend.length + " टेस्ट</span></div>" + spark(trend, ["पहला", "नया"]) + '</div><div class="card pad"><h2>पाठ प्रगति</h2>' + ["kruti", "inscript", "en"].map(function (l) { var c = LESSONS[l].filter(function (_, i) { return lessons[l + i]; }).length; return '<div class="prog-row"><span>' + LAYOUT[l] + "</span><div class=\"bar\"><i style=\"width:" + (c / LESSONS[l].length * 100) + '%"></i></div><b>' + c + "/" + LESSONS[l].length + "</b></div>"; }).join("") + '<a class="btn btn-g sm" href="#/learn">पाठ जारी रखें</a></div></div>' +
-      '<div class="grid g3 sec"><a class="card tool" href="#/daily"><span class="q-ic hot">' + ic("zap") + '</span><b>Daily Live</b><p>आज का पैसेज, आज की रैंक।</p></a><a class="card tool" href="#/mocks"><span class="q-ic">' + ic("clip") + "</span><b>मॉक टेस्ट</b><p>" + (bestM ? "आपका best: " + n2(bestM.score) + "/" + bestM.max : "पहला मॉक दें") + '</p></a><a class="card tool" href="#/leaderboard"><span class="q-ic">' + ic("trophy") + "</span><b>Leaderboard</b><p>देखें आप कहाँ हैं।</p></a></div>" +
+      '<div class="grid g3 sec"><a class="card tool" href="#/daily"><span class="q-ic hot">' + ic("zap") + '</span><b>Daily Live</b><p>आज का पैसेज, आज की रैंक।</p></a><a class="card tool" href="#/mocks"><span class="q-ic">' + ic("clip") + "</span><b>मॉक टेस्ट</b><p>" + (bestM ? "आपका best: " + f2(bestM.score) + "/" + bestM.max : "पहला मॉक दें") + '</p></a><a class="card tool" href="#/leaderboard"><span class="q-ic">' + ic("trophy") + "</span><b>Leaderboard</b><p>देखें आप कहाँ हैं।</p></a></div>" +
       '<div class="sec"><div class="sec-head"><h2>मेरे टाइपिंग नतीजे</h2></div>' + historyTable(list.slice(0, 10)) + '</div><div class="sec"><div class="sec-head"><h2>मेरे मॉक नतीजे</h2></div>' + mockTable(ml.slice(0, 10)) + "</div>");
     $("out").onclick = function () { put("session", null); toast("आप logout हो गए"); go("#/"); };
   };
@@ -749,7 +750,29 @@
   };
 
   /* ---------- account ---------- */
+  function seedDemo() {
+    if (get("seeded")) return; put("seeded", 1);
+    var at = attempts(), uidS = "demo-student", nm = "डेमो छात्र", day = 864e5;
+    [[6, "upsssc~hi-2~kruti", 10, 230, 4], [5, "upsssc~en-1~en", 10, 300, 3], [4, "highcourt~hi-1~kruti", 10, 262, 3], [3, "ssc~en-2~en", 15, 510, 4], [2, "upsssc~hi-3~inscript", 10, 248, 2], [1, "highcourt~hi-2~kruti", 10, 296, 2]].forEach(function (s, i) {
+      var t = test(s[1]); if (!t) return;
+      var w = passage(t.pid).text.split(/\s+/).slice(0, s[3]), errs = [9, 37, 71, 118, 164, 203].slice(0, s[4]);
+      var ops = w.map(function (x, j) { return errs.indexOf(j) >= 0 ? ["sub", x, x.length > 2 ? x.slice(0, -1) : x + "a"] : ["ok", x]; });
+      var ks = w.join(" ").length, gross = ks / 5 / s[2], net = gross - errs.length / s[2], when = new Date(Date.now() - s[0] * day - 3600e3 * (i + 2));
+      var smp = []; for (var k = 1; k <= 10; k++) smp.push([k * s[2] * 6, +(gross * (0.86 + 0.14 * Math.min(1, k / 4)) + (k % 3) * 0.6).toFixed(1)]);
+      at.unshift({ id: "seed" + i, at: when.toISOString(), test: t.id, exam: t.exam, layout: t.layout, title: t.title, user: uidS, name: nm, min: s[2], net: +net.toFixed(2), gross: +gross.toFixed(2), acc: +((w.length - errs.length) * 100 / w.length).toFixed(2), full: errs.length, half: 0, wrong: errs.length, omitted: 0, extra: 0, words: w.length, correct: w.length - errs.length, ks: ks, bsp: 6 + i * 3, elapsed: s[2] * 60, errPct: +(errs.length * 100 / w.length).toFixed(2), reason: "time", ops: ops, samples: smp, daily: null, sample: true });
+    });
+    put("attempts", at.slice(0, 60));
+    var ma = mockAttempts();
+    [["gk-up", 3, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 16, 17], [11, 15, 18]], ["computer", 1, [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 18], [8, 17]]].forEach(function (s, i) {
+      var m = mock(s[0]); if (!m) return;
+      var ans = m.qs.map(function (q, k) { return s[2].indexOf(k) >= 0 ? q[2] : s[3].indexOf(k) >= 0 ? (q[2] + 1) % 4 : null; });
+      var right = s[2].length, wrong = s[3].length;
+      ma.unshift({ id: "seedm" + i, at: new Date(Date.now() - s[1] * day).toISOString(), mock: m.id, title: m.title, user: uidS, name: nm, ans: ans, right: right, wrong: wrong, skip: m.qs.length - right - wrong, score: right * m.plus - wrong * m.minus, max: m.qs.length * m.plus, secs: 60 * (m.min - 3 - i), sample: true });
+    });
+    put("mockAttempts", ma.slice(0, 60));
+  }
   function demoLogin(admin) {
+    seedDemo();
     var users = get("users", []), id = admin ? "demo-admin" : "demo-student";
     if (!users.some(function (x) { return x.id === id; })) { users.push({ id: id, name: admin ? "डेमो एडमिन" : "डेमो छात्र", login: id, exam: "upsssc", at: new Date().toISOString(), admin: admin, demo: true }); put("users", users); }
     put("session", { id: id, name: admin ? "डेमो एडमिन" : "डेमो छात्र", login: id, admin: admin });
