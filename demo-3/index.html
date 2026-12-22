@@ -1,62 +1,66 @@
 <!doctype html>
-<html lang="hi">
+<html lang="hi" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Job Alert Typing · Focus</title>
-<meta name="description" content="Job Alert Typing Focus: डार्क डिज़ाइन, ऑन-स्क्रीन कीबोर्ड, कृतिदेव, मंगल और English टाइपिंग टेस्ट।">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Job Alert Elite · टाइपिंग टेस्ट, मॉक और रैंक</title>
+<meta name="description" content="Job Alert Elite: डार्क प्रीमियम डिज़ाइन, ऑन-स्क्रीन कीबोर्ड, कृतिदेव, मंगल और English टाइपिंग टेस्ट, मॉक टेस्ट और All India Rank।">
+<meta name="theme-color" content="#0a0a1a">
 <link rel="icon" href="../assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Mukta:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../shared/base.css?v=4">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Mukta:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/ui.css?v=5">
 <style>
-:root{--bg:#0e1116;--card:#151a22;--line:#262f3e;--ink:#e8ecf3;--mut:#8792a6;--pri:#ffb020;--pri-ink:#151000;--ok:#3ddc97;--bad:#ff5d6c;--hl:rgba(255,176,32,.14);--radius:14px}
-body{font-family:Manrope,Mukta,sans-serif;background:radial-gradient(1200px 500px at 50% -180px,#1f2735 0,var(--bg) 60%) fixed;color:var(--ink)}
-.lang-hi .passage,.lang-hi textarea,.diff.lang-hi,table.lang-hi td,.k u{font-family:Mukta,sans-serif!important}
-.top{max-width:1160px;margin:auto;display:flex;align-items:center;gap:14px;padding:16px 22px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:18px}.logo img{width:34px;height:34px;border-radius:10px}.logo span{color:var(--pri)}
-.top nav{display:flex;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:5px;margin:0 auto}
-.top nav a{color:var(--mut);text-decoration:none;font-weight:700;font-size:13.5px;padding:7px 12px;border-radius:10px;white-space:nowrap}.top nav a:hover{color:var(--ink)}.top nav a.active{background:var(--pri);color:#151000}
-#userBox{display:flex;gap:8px}.ubtn{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:11px;font-weight:700;font-size:13.5px;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--card);white-space:nowrap}
-.ubtn.solid{background:var(--pri);color:#151000;border-color:var(--pri)}.ubtn .av{width:24px;height:24px;border-radius:50%;background:var(--pri);color:#151000;display:grid;place-items:center;font-size:12px}
-#menuBtn{display:none}
-main#app{max-width:1160px;margin:0 auto;padding:16px 22px 40px;min-height:70vh}
-.btn-p{background:var(--pri);color:#151000}.btn-p:hover{filter:brightness(1.08)}.btn-g{background:var(--card);color:var(--ink);border:1px solid var(--line)}
-.page-head h1{font-size:30px;letter-spacing:-.5px}
-.hero{background:linear-gradient(135deg,#1b2230,#121722);border:1px solid var(--line);border-radius:22px}
-.hero h1 em{font-style:normal;color:var(--pri)}.hero p{color:var(--mut)}.eyebrow{background:rgba(255,176,32,.12);color:var(--pri)}
-.hero-card{background:#0f141c;border:1px solid var(--line)}
-.stats{background:var(--card);border:1px solid var(--line);border-radius:18px}.stats b{color:var(--pri);font-family:"JetBrains Mono",monospace}
-.exam-card .ic{filter:saturate(1.2)}.exam-card .meta,.exam-card .go{color:var(--pri)}
-.tabs button,.tabs a{background:var(--card);color:var(--mut)}.tabs button.on,.tabs a.on{background:var(--pri);color:#151000;border-color:var(--pri)}
-.badge{background:rgba(255,176,32,.14);color:var(--pri)}
-.field input,.field select,.field textarea,.pre select{background:#0f141c}
-.table th{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.8px}
-.test-shell .t-head{background:var(--card);border:1px solid var(--line);border-radius:18px 18px 0 0}.t-timer{color:var(--pri);font-family:"JetBrains Mono",monospace;font-size:34px}
-.t-body{border-radius:0 0 18px 18px;overflow:hidden}.passage{color:#4b5568;font-size:22px;line-height:2}.lang-hi .passage{font-size:25px}
-.w.ok{color:var(--ink)}.w.bad{text-decoration:underline 2px rgba(255,93,108,.6);text-underline-offset:6px}.w.cur{color:#ffcf6b;box-shadow:inset 0 -3px 0 var(--pri)}
-.test-shell textarea{background:#11151c;caret-color:var(--pri)}
-.res-main{background:linear-gradient(140deg,#2a2210,#151a22);border-color:#4a3a12}.res-main b{color:var(--pri);font-family:"JetBrains Mono",monospace}
-.kpi b{font-family:"JetBrains Mono",monospace}
-.d-ok{color:#c7cfdc}.d-sub b{background:rgba(255,93,108,.18);color:#ff8f9a}.d-half b{background:rgba(255,176,32,.18);color:#ffcf6b}.d-ins{background:rgba(167,139,250,.18);color:#c4b5fd}
-footer{color:var(--mut);text-align:center;font-size:13px;padding:26px 22px;border-top:1px solid var(--line)}footer a{text-decoration:none;margin:0 8px}footer a:hover{color:var(--pri)}
-@media(max-width:1060px){#menuBtn{display:inline-flex}.top{flex-wrap:wrap}.top nav{display:none;order:3;width:100%;flex-wrap:wrap}body.menu-open .top nav{display:flex}#userBox{margin-left:auto}}
+:root{
+  --font:Sora,Mukta,system-ui,sans-serif;--font-head:Sora,Mukta,sans-serif;--font-hi:Mukta,sans-serif;--mono:"JetBrains Mono",monospace;
+  --bg:#f5f4ff;--surface:#ffffff;--surface2:#f2f0ff;--line:#e4e1f7;--text:#141233;--muted:#615e85;
+  --brand:#7c3aed;--brand-ink:#fff;--brand-soft:rgba(124,58,237,.1);--grad:linear-gradient(135deg,#8b5cf6 0%,#06b6d4 100%);
+  --ok:#10b981;--ok-soft:rgba(16,185,129,.12);--bad:#f43f5e;--warn:#f59e0b;
+  --radius:16px;--rb:12px;--shadow:0 12px 30px -20px rgba(40,20,110,.25);--shadow-lg:0 30px 70px -28px rgba(76,29,149,.45);
+  --hdr-bg:rgba(255,255,255,.8);
+  --hero-bg:radial-gradient(800px 460px at 80% 0%,rgba(139,92,246,.45),transparent 60%),radial-gradient(700px 420px at 10% 90%,rgba(6,182,212,.3),transparent 60%),#0a0a1a;
+  --hero-deco:linear-gradient(rgba(139,92,246,.12) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,rgba(139,92,246,.12) 1px,transparent 1px) 0 0/56px 56px;
+  --hero-ink:#fff;--hero-mut:#b9b6dc;--hero-em:linear-gradient(90deg,#c4b5fd,#67e8f9);--hero-check:#67e8f9;
+  --eyebrow-bg:rgba(139,92,246,.18);--eyebrow-ink:#e9e3ff;--eyebrow-line:rgba(167,139,250,.35);
+  --hero-btn-bg:rgba(255,255,255,.06);--hero-btn-ink:#fff;--hero-btn-line:rgba(255,255,255,.22);
+  --live-bg:linear-gradient(120deg,#1b1240,#0b2a3a);--live-ink:#fff;
+  --hub-bg:radial-gradient(500px 260px at 90% 0%,rgba(139,92,246,.4),transparent 60%),#0f0d24;--hub-ink:#fff;--hub-mut:#b9b6dc;--hub-kick:#67e8f9;
+  --ftr-bg:#0a0a1a;--ftr-ink:#fff;--ftr-mut:#a29fc9;--topbar:#0a0a1a;
+}
+[data-theme=dark]{
+  --bg:#08081a;--surface:#11112a;--surface2:#171735;--line:#26264d;--text:#ecebff;--muted:#9c9ac4;
+  --brand:#a78bfa;--brand-ink:#0b0720;--brand-soft:rgba(167,139,250,.14);--grad:linear-gradient(135deg,#a78bfa 0%,#22d3ee 100%);
+  --ok:#34d399;--ok-soft:rgba(52,211,153,.14);--shadow:0 16px 36px -22px rgba(0,0,0,.9);--shadow-lg:0 30px 70px -26px rgba(0,0,0,.9),0 0 0 1px rgba(167,139,250,.08);
+  --hdr-bg:rgba(10,10,28,.75);--ftr-bg:#05050f;
+}
+body{background-image:radial-gradient(900px 500px at 50% -200px,var(--brand-soft),transparent 70%);background-attachment:fixed}
+.logo img{box-shadow:0 0 0 1px rgba(167,139,250,.4),0 0 24px -6px rgba(167,139,250,.6)}
+.nav a.active{background:transparent;color:var(--text);box-shadow:inset 0 -2px 0 var(--brand);border-radius:0}
+[data-theme=dark] .card{background:linear-gradient(180deg,rgba(255,255,255,.025),transparent) ,var(--surface)}
+[data-theme=dark] .exam-card:hover,[data-theme=dark] .mock-card:hover,[data-theme=dark] .q-tile:hover{box-shadow:0 0 0 1px var(--brand),0 20px 50px -20px rgba(167,139,250,.55)}
+.ec-ic{border-radius:12px}
+.exam-card:nth-child(3n+2) .ec-ic{background:linear-gradient(135deg,#22d3ee,#0891b2)}
+.exam-card:nth-child(3n) .ec-ic{background:linear-gradient(135deg,#f472b6,#a855f7)}
+.tp{background:#0e0e24;border-color:rgba(167,139,250,.3);color:#ecebff;--surface2:#151533;--line:#28284f;--muted:#8c89b8;--text:#ecebff}
+.tp,.float{box-shadow:0 0 0 1px rgba(167,139,250,.15),0 30px 80px -24px rgba(124,58,237,.6)}
+.float{background:#12122c;color:#fff;border-color:rgba(167,139,250,.3);--muted:#a29fc9}
+.stats-band b{font-family:var(--mono)}
+.kicker{font-family:var(--mono);letter-spacing:.12em}
+.tg-band{background:linear-gradient(120deg,#6d28d9,#7c3aed 40%,#0891b2)}
+.tg-band{color:#fff}
+.hub-hero .lay-card,.hub-hero .hub-stats div{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:#fff}
+.hub-hero .lay-card small,.hub-hero .hub-stats span{color:#b9b6dc}.hub-hero .lay-card b{background:rgba(255,255,255,.08)}
+.hub-hero .hub-stats b{color:#67e8f9}
+.dash-hero .badge{background:rgba(255,255,255,.12);color:#fff}.dash-hero .lnk{color:#67e8f9}
+.t-timer{font-size:34px}
+.kb{background:#0e0e24;border-color:rgba(167,139,250,.25);--surface2:#16163a;--line:#2a2a55;--muted:#8c89b8;--text:#ecebff}
 </style>
 </head>
 <body>
-<header class="top">
-  <a class="logo" href="#/"><img src="../assets/logo-mark.png" alt="">Job Alert <span>Focus</span></a>
-  <nav><a href="#/" data-nav="home">Home</a><a href="#/exams" data-nav="exams">Tests</a><a href="#/daily" data-nav="daily">Live</a><a href="#/learn" data-nav="learn">Learn</a><a href="#/leaderboard" data-nav="leaderboard">Ranks</a><a href="#/history" data-nav="history">Results</a><a href="#/notices" data-nav="notices">Updates</a><a href="#/about" data-nav="about">About</a></nav>
-  <div id="userBox"></div><button class="ubtn" id="menuBtn" aria-label="Menu">☰</button>
-</header>
-
-<main id="app"></main>
-
-<footer><div><a href="#/exams">Tests</a><a href="#/learn">Learn</a><a href="#/plans">Plans</a><a href="#/faq">FAQ</a><a href="#/contact">Contact</a><a href="#/admin">Admin</a><a href="../">All designs</a></div><p>© <span id="yr"></span> Job Alert Typing · Focus · Demo website</p></footer>
-
-<script src="../shared/passages.js?v=4"></script>
-<script src="../shared/typing.js?v=4"></script>
-<script src="../shared/site.js?v=4"></script>
-<script>JASite.init({ns:"d3",keyboard:true,heroTitle:"Focus करें, <em>speed</em> अपने आप बढ़ेगी"});</script>
+<script src="../shared/passages.js?v=5"></script>
+<script src="../shared/typing.js?v=5"></script>
+<script src="../shared/mocks.js?v=5"></script>
+<script src="../shared/app.js?v=5"></script>
+<script>JASite.init({ns:"p3",theme:"dark",keyboard:true,brand:{name:"Job Alert Elite",tag:"Typing · Mock · Rank"},hero:{style:"split",eyebrow:"LIVE · आज का पैसेज और आज की रैंक",title:"Speed बढ़ाइए, <em>रैंक</em> देखिए, नौकरी पाइए",sub:"ऑन-स्क्रीन कीबोर्ड वाले टाइपिंग टेस्ट (कृतिदेव, मंगल, English), असली इंटरफ़ेस वाले मॉक टेस्ट, All India Rank और Leaderboard, सब एक प्रीमियम डार्क डिज़ाइन में।"}});</script>
 </body>
 </html>

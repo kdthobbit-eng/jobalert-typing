@@ -1,82 +1,64 @@
 <!doctype html>
-<html lang="hi">
+<html lang="hi" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Job Alert Typing — सरकारी परीक्षा टाइपिंग पोर्टल</title>
-<meta name="description" content="Job Alert Typing: UPSSSC, High Court, SSC, CPCT, Police और DEO के लिए हिंदी कृतिदेव, मंगल और English टाइपिंग टेस्ट।">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Job Alert Pro · टाइपिंग टेस्ट, मॉक टेस्ट और जॉब अलर्ट</title>
+<meta name="description" content="Job Alert Pro: कृतिदेव, मंगल और English टाइपिंग टेस्ट, मॉक टेस्ट, All India Rank और जॉब अलर्ट।">
+<meta name="theme-color" content="#0b1640">
 <link rel="icon" href="../assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../shared/base.css?v=4">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Hind:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/ui.css?v=5">
 <style>
-:root{--navy:#0b2a4a;--navy2:#123a63;--saf:#f28c28;--bg:#eef2f6;--card:#fff;--line:#d3dbe5;--ink:#1d2733;--mut:#5d6b7c;--ok:#1d8a4e;--bad:#c62828;--hl:#fff3b0;--pri:#f28c28;--pri-ink:#fff;--radius:6px}
-body{font-family:"Noto Sans","Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--ink)}
-.topstrip{background:#08203a;color:#c9d6e6;font-size:12.5px}.topstrip .in{display:flex;gap:16px;justify-content:space-between;padding:5px 18px;max-width:1200px;margin:auto}
-.topstrip a{color:#fff;text-decoration:none}
-header.mast{background:#fff;border-bottom:1px solid var(--line)}header.mast .in{max-width:1200px;margin:auto;display:flex;align-items:center;gap:14px;padding:12px 18px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--navy)}.brand img{width:52px;height:52px;border-radius:12px}
-.brand b{font-size:24px;font-weight:800;display:block;line-height:1.1}.brand small{color:var(--mut);font-size:13px}
-.mast .sp{flex:1}#userBox{display:flex;gap:8px}
-.ubtn{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:4px;text-decoration:none;font-weight:600;font-size:14px;color:var(--navy);border:1px solid var(--line)}
-.ubtn.solid{background:var(--saf);color:#fff;border-color:var(--saf)}.ubtn .av{width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:13px}
-nav.main{background:linear-gradient(90deg,var(--navy),var(--navy2));border-bottom:4px solid var(--saf)}
-nav.main .in{max-width:1200px;margin:auto;display:flex;padding:0 10px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
-nav.main a{color:#e6eef8;text-decoration:none;padding:12px 14px;font-weight:600;font-size:14.5px;white-space:nowrap;border-bottom:3px solid transparent}
-nav.main a:hover,nav.main a.active{color:#fff;background:rgba(255,255,255,.08);border-bottom-color:#ffd08a}
-#menuBtn{display:none}
-.ticker{background:#fff8ec;border-bottom:1px solid #f3d9b4;overflow:hidden;white-space:nowrap;font-size:13.5px;color:#6b4a14}
-.ticker .in{max-width:1200px;margin:auto;display:flex;align-items:center}.ticker b{background:var(--saf);color:#fff;padding:7px 12px;flex:none}
-.ticker .tk{overflow:hidden;flex:1}.ticker .tk div{display:inline-block;padding-left:100%;animation:tk 40s linear infinite}.ticker span{margin-right:48px}
-@keyframes tk{to{transform:translateX(-100%)}}
-main#app{max-width:1200px;margin:20px auto;padding:0 18px;min-height:60vh}
-.page-head h1{color:var(--navy);font-size:26px}.page-head{border-left:5px solid var(--saf);padding-left:14px}
-.card{border-radius:var(--radius);box-shadow:0 1px 2px rgba(10,30,60,.06)}
-.btn{border-radius:4px}.btn-p{background:var(--saf);color:#fff}.btn-p:hover{background:#e07b16}.btn-g{background:#fff;color:var(--navy);border:1px solid var(--line)}
-.hero{background:linear-gradient(120deg,var(--navy),#1d4e85);color:#fff;border-radius:var(--radius);margin-top:4px}
-.hero h1 em{color:#ffc27a;font-style:normal}.hero p{color:#d6e2f0}.hero .eyebrow{background:rgba(255,255,255,.12);color:#ffd8a8}
-.hero-card{background:#fff;color:var(--ink)}
-.stats{background:#fff;border:1px solid var(--line);border-radius:var(--radius)}.stats b{color:var(--navy)}
-.exam-card{border-top:4px solid var(--c)}
-.sec-head h2,.sec h2{color:var(--navy)}
-.table th{background:#f3f6fa;color:var(--navy);text-transform:uppercase;font-size:12.5px;letter-spacing:.4px}
-.tabs .on,.tabs a.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-.badge{background:#fff1e0;color:#a4510a}
-.test-shell .t-head{background:var(--navy);color:#fff;border-radius:var(--radius) var(--radius) 0 0}
-.t-timer{background:#fff;color:var(--navy)}
-.res-main{background:var(--navy);color:#fff}.res-main.fail em{color:#ffc2c2}.res-main.pass em{color:#b9f5cf}
-footer.foot{background:#08203a;color:#b9c7d8;margin-top:40px}
-footer.foot .in{max-width:1200px;margin:auto;padding:30px 18px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px;font-size:14px}
-footer.foot h4{color:#fff;margin:0 0 10px}footer.foot a{color:#d4def0;text-decoration:none;display:block;padding:3px 0}footer.foot a:hover{color:#ffd08a}
-footer.foot .bot{border-top:1px solid #1b3657;text-align:center;padding:12px;font-size:12.5px}
-@media(max-width:860px){#menuBtn{display:inline-flex}nav.main{display:none}body.menu-open nav.main{display:block}nav.main .in{flex-direction:column}footer.foot .in{grid-template-columns:1fr 1fr}.topstrip .hide-m{display:none}.brand b{font-size:20px}.brand img{width:44px;height:44px}}
+:root{
+  --font:Poppins,Hind,system-ui,sans-serif;--font-head:Poppins,Hind,sans-serif;--font-hi:Hind,sans-serif;--mono:"JetBrains Mono",monospace;
+  --bg:#f4f6fc;--surface:#ffffff;--surface2:#f1f4fb;--line:#e2e7f2;--text:#0d1533;--muted:#5d6785;
+  --brand:#2f4ff0;--brand-ink:#fff;--brand-soft:rgba(47,79,240,.1);--grad:linear-gradient(135deg,#3b5bff 0%,#2235c9 100%);
+  --gold:#f5b301;--ok:#0f9d58;--ok-soft:rgba(15,157,88,.12);--bad:#e5484d;--warn:#f5b301;
+  --radius:18px;--rb:12px;--shadow:0 1px 2px rgba(13,21,51,.04),0 10px 30px -18px rgba(13,21,51,.18);--shadow-lg:0 30px 60px -26px rgba(16,30,110,.38);
+  --topbar:#0b1640;--hdr-bg:rgba(255,255,255,.86);
+  --hero-bg:radial-gradient(900px 500px at 85% 10%,rgba(80,110,255,.45),transparent 60%),radial-gradient(700px 420px at 0% 100%,rgba(245,179,1,.16),transparent 60%),linear-gradient(160deg,#0b1640 0%,#13226b 55%,#1a2f8f 100%);
+  --hero-deco:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/44px 44px;
+  --hero-ink:#fff;--hero-mut:#c3cbef;--hero-em:linear-gradient(90deg,#ffd45c,#f5b301);--hero-check:#ffd45c;
+  --eyebrow-bg:rgba(255,255,255,.1);--eyebrow-ink:#fff;--eyebrow-line:rgba(255,255,255,.2);
+  --hero-btn-bg:rgba(255,255,255,.1);--hero-btn-ink:#fff;--hero-btn-line:rgba(255,255,255,.28);
+  --live-bg:linear-gradient(120deg,#0b1640,#1f36a8);--live-ink:#fff;
+  --hub-bg:linear-gradient(140deg,#0b1640,#1f36a8);--hub-ink:#fff;--hub-mut:#c3cbef;--hub-kick:#ffd45c;
+  --ftr-bg:#0b1640;--ftr-ink:#fff;--ftr-mut:#aeb7df;
+}
+[data-theme=dark]{
+  --bg:#070c22;--surface:#0e1533;--surface2:#141d42;--line:#233063;--text:#e9edff;--muted:#9aa5d1;
+  --brand:#6f87ff;--brand-soft:rgba(111,135,255,.15);--grad:linear-gradient(135deg,#5b78ff,#3048e0);
+  --hdr-bg:rgba(10,16,42,.82);--ok:#34d399;--ok-soft:rgba(52,211,153,.14);--shadow:0 10px 30px -20px rgba(0,0,0,.8);--shadow-lg:0 30px 60px -24px rgba(0,0,0,.8);
+  --ftr-bg:#050919;
+}
+.logo b{background:linear-gradient(90deg,var(--text),var(--brand));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ftr .logo b{background:none;color:#fff}
+.nav a.active{background:var(--brand);color:#fff}
+.stats-band{background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(90deg,var(--brand),var(--gold)) border-box;border:1.5px solid transparent}
+.ec-ic{background:linear-gradient(135deg,#3b5bff,#2235c9)}
+.exam-card:nth-child(3n+2) .ec-ic{background:linear-gradient(135deg,#f5b301,#e08700);color:#1d1400}
+.exam-card:nth-child(3n) .ec-ic{background:linear-gradient(135deg,#0ea5e9,#0369a1)}
+.kicker{color:var(--brand)}
+.kicker:before{content:"";display:inline-block;width:22px;height:3px;border-radius:3px;background:var(--gold);vertical-align:middle;margin-right:8px}
+.hero .btn-p{background:linear-gradient(135deg,#ffd45c,#f5b301);color:#1d1400;box-shadow:0 12px 28px -12px rgba(245,179,1,.8)}
+.tg-band{background:linear-gradient(120deg,#f5b301,#ffcc33);color:#1d1400}.tg-band .btn-light{background:#0b1640;color:#fff}
+.plan.hot{border-color:var(--gold)}.plan.hot .ribbon,.course.hot .ribbon{background:linear-gradient(135deg,#ffd45c,#f5b301);color:#1d1400}
+.live-band .btn-p{background:linear-gradient(135deg,#ffd45c,#f5b301);color:#1d1400}
+.hub-hero .lay-card,.hub-hero .hub-stats div{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff}
+.hub-hero .lay-card small,.hub-hero .hub-stats span{color:#c3cbef}.hub-hero .lay-card b{background:rgba(255,255,255,.12)}
+.hub-hero .lay-card.on{border-color:#ffd45c;box-shadow:0 0 0 4px rgba(255,212,92,.2)}.hub-hero .lay-card.on b{background:linear-gradient(135deg,#ffd45c,#f5b301);color:#1d1400}
+.hub-hero .hub-stats b{color:#ffd45c}
+.dash-hero .badge{background:rgba(255,255,255,.15);color:#fff}.dash-hero .lnk{color:#ffd45c}
+.auth-side .ticks .ic{color:#ffd45c}
 </style>
 </head>
 <body>
-<div class="topstrip"><div class="in"><span class="hide-m">सरकारी परीक्षाओं के लिए हिंदी और English टाइपिंग अभ्यास</span><span><a href="#/notices">Notices</a> · <a href="#/faq">FAQ</a> · <a href="#/contact">Contact</a></span></div></div>
-<header class="mast"><div class="in">
-  <a class="brand" href="#/"><img src="../assets/logo-mark.png" alt=""><div><b>Job Alert Typing</b><small>Typing Test Portal · टाइपिंग टेस्ट पोर्टल</small></div></a>
-  <div class="sp"></div><div id="userBox"></div>
-  <button class="ubtn" id="menuBtn" aria-label="Menu">☰</button>
-</div></header>
-<nav class="main"><div class="in">
-  <a href="#/" data-nav="home">Home</a><a href="#/exams" data-nav="exams">Typing Tests</a><a href="#/daily" data-nav="daily">Daily Live</a><a href="#/learn" data-nav="learn">Learn Typing</a>
-  <a href="#/history" data-nav="history">My Results</a><a href="#/leaderboard" data-nav="leaderboard">Leaderboard</a><a href="#/notices" data-nav="notices">Notices</a><a href="#/plans" data-nav="plans">Plans</a><a href="#/about" data-nav="about">About</a>
-</div></nav>
-<div class="ticker"><div class="in"><b>Updates</b><div class="tk"><div id="ticker"></div></div></div></div>
-
-<main id="app"></main>
-
-<footer class="foot"><div class="in">
-  <div><h4>Job Alert Typing</h4><p>सरकारी नौकरी की तैयारी करने वालों के लिए परीक्षा जैसा टाइपिंग अभ्यास, हिंदी कृतिदेव, मंगल और English में।</p></div>
-  <div><h4>टेस्ट</h4><a href="#/exam/upsssc">UPSSSC</a><a href="#/exam/highcourt">High Court</a><a href="#/exam/ssc">SSC</a><a href="#/exam/cpct">CPCT</a><a href="#/exam/police">UP Police</a></div>
-  <div><h4>सीखें</h4><a href="#/learn/kruti">कृतिदेव पाठ</a><a href="#/learn/inscript">मंगल पाठ</a><a href="#/learn/en">English पाठ</a><a href="#/daily">Daily Live</a></div>
-  <div><h4>जानकारी</h4><a href="#/about">About</a><a href="#/faq">FAQ</a><a href="#/contact">Contact</a><a href="#/admin">Admin Panel</a><a href="../">सभी डिज़ाइन</a></div>
-</div><div class="bot">© <span id="yr"></span> Job Alert Typing · Demo website</div></footer>
-
-<script src="../shared/passages.js?v=4"></script>
-<script src="../shared/typing.js?v=4"></script>
-<script src="../shared/site.js?v=4"></script>
-<script>JASite.init({ns:"d1",heroTitle:"टाइपिंग टेस्ट पोर्टल, <em>असली परीक्षा</em> जैसा"});</script>
+<script src="../shared/passages.js?v=5"></script>
+<script src="../shared/typing.js?v=5"></script>
+<script src="../shared/mocks.js?v=5"></script>
+<script src="../shared/app.js?v=5"></script>
+<script>JASite.init({ns:"p1",theme:"light",brand:{name:"Job Alert Pro",tag:"Typing · Mock · Sarkari Exams"},topbar:"नया: मॉक टेस्ट पर All India Rank और स्टूडेंट डैशबोर्ड",hero:{style:"split",eyebrow:"आज का Live टाइपिंग पैसेज तैयार",title:"सरकारी नौकरी की <em>टाइपिंग और मॉक</em> तैयारी, एक ही जगह",sub:"कृतिदेव, मंगल और English में परीक्षा जैसे टाइपिंग टेस्ट, नेगेटिव मार्किंग वाले मॉक टेस्ट, All India Rank और Telegram जैसा तेज़ जॉब अलर्ट।"}});</script>
 </body>
 </html>
