@@ -9,7 +9,7 @@
 <link rel="icon" href="../assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../shared/ui.css?v=14">
+<link rel="stylesheet" href="../shared/ui.css?v=15">
 <style>
 :root{
   --frame-bg:linear-gradient(140deg,#cfe2ff 0%,#e4efff 45%,#d3e5ff 100%);
@@ -153,13 +153,18 @@ body.testing .s-ftr{display:none}
  .sc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.sc{min-height:128px;padding:12px}.sc-n{font-size:23px;padding-top:10px}.sc-t{font-size:12.5px}.sc-ic{display:none}
  .bt-chips{gap:10px}.pc small{display:none}.bt-go{width:100%;justify-content:center}.sl-f{grid-template-columns:repeat(2,minmax(0,1fr))}
  .xgrid{gap:8px}.xc{padding:12px}.xc b{font-size:14.5px}.xc-top small{display:none}.s-ftr{margin-bottom:80px}}
+/* fixes 2 */
+.bn-main,.bn-side{grid-template-columns:minmax(0,1fr)}.bn-row>*,.bn-main>*,.bn-side>*,.bento>*{min-width:0}
+.bt-h{flex:1 1 300px;min-width:0}.bt-h h1{font-size:clamp(22px,2.1vw,28px)}
+.course:nth-child(4n+1){background:var(--sand)}.course:nth-child(4n+2){background:var(--sky)}.course:nth-child(4n+3){background:var(--lav)}.course:nth-child(4n+4){background:var(--peach)}
+@media (max-width:900px){.bn-row{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
-<script src="../shared/passages.js?v=14"></script>
-<script src="../shared/typing.js?v=14"></script>
-<script src="../shared/mocks.js?v=14"></script>
-<script src="../shared/app.js?v=14"></script>
+<script src="../shared/passages.js?v=15"></script>
+<script src="../shared/typing.js?v=15"></script>
+<script src="../shared/mocks.js?v=15"></script>
+<script src="../shared/app.js?v=15"></script>
 <script>JASite.init({ns:"s1",simple:true,theme:"light",brand:{name:"JobAlertTyping"}});</script>
 </body>
 </html>
