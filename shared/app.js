@@ -940,7 +940,7 @@
 
   function sShell() {
     var b = C.brand || {};
-    var nav = [["home", "होम", "#/"], ["exams", "आयोग व परीक्षाएँ", "#/exams"], ["daily", "Live Typing", "#/daily"], ["mocks", "मॉक टेस्ट", "#/mocks"], ["courses", "Pricing", "#/courses"]];
+    var nav = [["home", "होम", "#/"], ["exams", "आयोग व परीक्षाएँ", "#/exams"], ["daily", "<i class=\"dot\"></i> Live Typing", "#/daily"], ["mocks", "मॉक टेस्ट", "#/mocks"], ["leaderboard", "Leaderboard", "#/leaderboard"], ["courses", "Pricing", "#/courses"]];
     var more = [["mocks", "clip", "मॉक टेस्ट", "#/mocks"], ["learn", "book", "टाइपिंग सीखें", "#/learn"], ["leaderboard", "trophy", "Leaderboard", "#/leaderboard"], ["jobs", "brief", "जॉब अलर्ट", "#/jobs"], ["dashboard", "user", "मेरा डैशबोर्ड", "#/dashboard"], ["custom", "pen", "अपना पैसेज", "#/custom"], ["faq", "file", "FAQ", "#/faq"], ["contact", "mail", "संपर्क", "#/contact"], ["admin", "gear", "Admin Panel", "#/admin"]];
     var logo = '<a class="logo" href="#/"><img src="../assets/logo-mark.png" alt="JobAlertTyping">' + brandMark(b) + "</a>";
     document.body.innerHTML =
@@ -980,31 +980,40 @@
 
   function sHome() {
     var daily = dailyTest(), n = visibleTests().length, b = C.brand || {};
-    var steps = [["sky", "grid", "आयोग चुनें", "UPSSSC, हाई कोर्ट, SSC, पुलिस, जो भी आपका हो।"], ["peach", "pen", "आराम से टाइप करें", "उसी परीक्षा का समय, नियम और लंबा पैसेज।"], ["mint", "chart", "सबमिट करते ही रिज़ल्ट", "Gross, Net, पूरी-आधी गलती और रैंक।"]];
+    var steps = [["aqua", "grid", "आयोग चुनें", "UPSSSC, हाई कोर्ट, SSC, पुलिस, जो भी आपका हो।"], ["blush", "pen", "आराम से टाइप करें", "उसी परीक्षा का समय, नियम और लंबा पैसेज।"], ["lime", "chart", "सबमिट करते ही रिज़ल्ट", "Gross, Net, पूरी-आधी गलती और रैंक।"]];
     var feats = [["butter", "हिंदी कृतिदेव", "Remington लेआउट"], ["sky", "हिंदी मंगल", "Inscript लेआउट"], ["peach", "English", "capital, विराम चिह्न तक जाँच"], ["mint", "रोज़ Live", "सबके लिए एक पैसेज"]];
-    html('<section class="s-hero"><div class="wrap s-hero-in"><div class="s-hero-txt"><span class="s-hi">👋 नमस्ते! मैं Keyu हूँ, आपका टाइपिंग साथी</span><h1>टाइपिंग की तैयारी, <span class="hl">हल्की-फुल्की</span> और परीक्षा जैसी</h1><p>' + esc(b.name || "JobAlertTyping") + ' पर हिंदी (कृतिदेव, मंगल) और English के ' + n + ' परीक्षा-आधारित टेस्ट हैं। अपना आयोग चुनिए, टाइप कीजिए और सबमिट करते ही रिज़ल्ट देखिए।</p>' +
-      '<div class="s-cta"><a class="btn s-main lg" href="#/exams">टेस्ट शुरू करें ' + ic("arrow") + '</a><a class="btn s-soft lg" href="#/practice/en/2">2 मिनट का डेमो</a></div>' +
+    var dp = daily ? passage(daily.pid) : null;
+    var live = daily ? '<section class="wrap s-live-wrap"><a class="s-live" href="#/daily"><span class="lv-pill"><i class="dot"></i> LIVE</span><span class="lv-txt"><b>आज का Live Typing पैसेज</b><small>' + esc(dp ? dp.title : daily.title) + " · " + LAYOUT[daily.layout] + " · " + daily.min + ' मिनट · सबके लिए एक ही पैसेज</small></span><span class="lv-go">अभी टाइप करें ' + ic("arrow") + "</span></a></section>" : "";
+    var srch = '<form class="s-search" id="hsf" role="search"><span class="ss-ic">' + ic("search") + '</span><input id="hsq" placeholder="टेस्ट खोजें, जैसे UPSSSC, कोर्ट, SSC, मंगल" aria-label="टेस्ट खोजें"><button class="btn s-main">खोजें</button></form>';
+    html(live + '<section class="s-hero"><div class="wrap s-hero-in"><div class="s-hero-txt"><span class="s-hi">👋 नमस्ते! मैं Keyu हूँ, आपका टाइपिंग साथी</span><h1>टाइपिंग की तैयारी, <span class="hl">हल्की-फुल्की</span> और परीक्षा जैसी</h1><p>' + esc(b.name || "JobAlertTyping") + ' पर हिंदी (कृतिदेव, मंगल) और English के ' + n + ' परीक्षा-आधारित टेस्ट हैं। अपना आयोग चुनिए, टाइप कीजिए और सबमिट करते ही रिज़ल्ट देखिए।</p>' +
+      '<div class="s-cta"><a class="btn s-main lg" href="#/exams">टेस्ट शुरू करें ' + ic("arrow") + '</a><a class="btn s-soft lg" href="#/practice/en/2">2 मिनट का डेमो</a></div>' + srch +
       '<div class="s-chips"><a href="#/exams/kruti" class="c-butter">कृतिदेव</a><a href="#/exams/inscript" class="c-mint">मंगल</a><a href="#/exams/en" class="c-peach">English</a></div></div>' +
       '<div class="s-hero-art"><div class="s-blob"></div>' + KEYCAPS + mascot("big", true) + '<div class="s-bubble">चलो, आज 10 मिनट!</div></div></div>' +
       '<div class="wrap s-stats"><div><b>' + n + '</b><span>टाइपिंग टेस्ट</span></div><div><b>' + AAYOG.length + '</b><span>आयोग</span></div><div><b>20</b><span>मिनट तक के लंबे पैसेज</span></div><div><b>रोज़</b><span>नया Live पैसेज</span></div></div></section>' +
       '<section class="wrap s-sec"><div class="s-head2"><div><h2>अपना आयोग चुनिए</h2><p>हर आयोग के कार्ड में उसकी सारी परीक्षाएँ और टेस्ट।</p></div><a class="s-more" href="#/exams">सभी ' + n + ' टेस्ट ' + ic("arrow") + "</a></div>" + aGrid() + "</section>" +
       '<section class="wrap s-sec"><div class="s-steps">' + steps.map(function (s, i) { return '<div class="s-step t-' + s[0] + '"><i>' + (i + 1) + "</i>" + ic(s[1]) + "<b>" + s[2] + "</b><p>" + s[3] + "</p></div>"; }).join("") + "</div></section>" +
+      '<section class="wrap s-sec"><div class="s-board card"><div class="s-board-h"><div><h2>🏁 स्पीड बोर्ड</h2><p>छात्रों के हाल के टेस्ट: Gross और Net speed।</p></div><a class="btn s-soft" href="#/leaderboard">पूरा Leaderboard ' + ic("arrow") + '</a></div><div id="rtHome"></div></div></section>' +
       '<section class="wrap s-sec"><div class="s-feats">' + feats.map(function (f) { return '<div class="s-feat t-' + f[0] + '"><b>' + f[1] + "</b><span>" + f[2] + "</span></div>"; }).join("") + "</div></section>" +
-      '<section class="wrap s-sec"><div class="s-tiles"><a class="s-tile t-peach" href="#/daily"><span class="live-tag"><i class="dot"></i> LIVE</span><b>आज का Live पैसेज</b><p>' + esc(daily ? passage(daily.pid).title : "") + '</p></a><a class="s-tile t-mint" href="#/mocks">' + ic("clip") + '<b>मॉक टेस्ट</b><p>GK, कंप्यूटर, हिंदी, Reasoning, रैंक के साथ</p></a><a class="s-tile t-butter" href="#/learn">' + ic("book") + "<b>टाइपिंग सीखें</b><p>होम रो से वाक्य तक, स्क्रीन कीबोर्ड के साथ</p></a></div></section>", true);
+      '<section class="wrap s-sec"><div class="s-tiles"><a class="s-tile t-peach" href="#/leaderboard">' + ic("trophy") + '<b>Leaderboard</b><p>टॉप टाइपिस्ट और All India Rank</p></a><a class="s-tile t-mint" href="#/mocks">' + ic("clip") + '<b>मॉक टेस्ट</b><p>GK, कंप्यूटर, हिंदी, Reasoning, रैंक के साथ</p></a><a class="s-tile t-butter" href="#/learn">' + ic("book") + "<b>टाइपिंग सीखें</b><p>होम रो से वाक्य तक, स्क्रीन कीबोर्ड के साथ</p></a></div></section>", true);
+    bindTable($("rtHome"), resultRows(), 5);
+    $("hsf").onsubmit = function (ev) { ev.preventDefault(); var q = $("hsq").value.trim(); location.hash = "#/exams/" + encodeURIComponent(q || ""); };
   }
   function sExams(pre) {
     var all = visibleTests();
-    html('<div class="s-pagehead">' + mascot("tiny") + '<h1>आयोग के हिसाब से टाइपिंग टेस्ट</h1><p>अपने आयोग का कार्ड खोलिए, उसमें उसकी सारी परीक्षाएँ हैं।</p></div>' + aGrid() +
-      '<h2 class="s-h3">या सीधे टेस्ट खोजें</h2><div class="s-filter card"><input id="q" placeholder="परीक्षा खोजें, जैसे UPSSSC, Court, SSC"><select id="fl"><option value="">सभी भाषा / लेआउट</option><option value="kruti">हिंदी कृतिदेव</option><option value="inscript">हिंदी मंगल</option><option value="en">English</option></select></div><p class="muted small" id="cnt"></p><div class="xgrid" id="xg"></div>');
+    function hay(t) { var ex = exam(t.exam), ay = AAYOG.filter(function (a) { return a.posts.some(function (p) { return p[0] === t.exam; }); }); return (ex.name + " " + ex.en + " " + t.title + " " + LAYOUT[t.layout] + " " + (LAYOUT_FULL[t.layout] || "") + " " + ({ kruti: "kruti krutidev remington hindi हिंदी", inscript: "mangal inscript unicode hindi हिंदी", en: "english अंग्रेज़ी" })[t.layout] + " " + ay.map(function (a) { return a.short + " " + a.name + " " + a.posts.map(function (p) { return p[1]; }).join(" "); }).join(" ")).toLowerCase(); }
+    html('<div class="s-pagehead">' + mascot("tiny") + '<h1>आयोग के हिसाब से टाइपिंग टेस्ट</h1><p>ऊपर टेस्ट खोजिए, या अपने आयोग का कार्ड खोलिए।</p></div>' +
+      '<div class="s-filter card s-filter-top"><span class="ss-ic">' + ic("search") + '</span><input id="q" placeholder="टेस्ट खोजें, जैसे UPSSSC, कोर्ट, SSC, मंगल, Banking" aria-label="टेस्ट खोजें"><select id="fl"><option value="">सभी भाषा / लेआउट</option><option value="kruti">हिंदी कृतिदेव</option><option value="inscript">हिंदी मंगल</option><option value="en">English</option></select></div><p class="muted small" id="cnt"></p><div class="xgrid" id="xg"></div>' +
+      '<h2 class="s-h3" id="ayh">आयोग चुनिए</h2>' + aGrid());
     function draw() {
       var q = $("q").value.trim().toLowerCase(), l = $("fl").value;
       if (!q && !l) { $("cnt").textContent = ""; $("xg").innerHTML = ""; return; }
-      var list = all.filter(function (t) { var ex = exam(t.exam); return (!l || t.layout === l) && (!q || (ex.name + " " + ex.en + " " + t.title).toLowerCase().indexOf(q) >= 0); });
+      var words = q.split(/\s+/).filter(Boolean);
+      var list = all.filter(function (t) { var h = hay(t).split(/[\s\/·:(),.-]+/); return (!l || t.layout === l) && words.every(function (w) { return h.some(function (x) { return x.indexOf(w) === 0; }); }); });
       $("cnt").textContent = list.length + " टेस्ट मिले";
-      $("xg").innerHTML = list.map(testCard).join("") || '<div class="empty">कोई टेस्ट नहीं मिला।</div>';
+      $("xg").innerHTML = list.map(testCard).join("") || '<div class="empty">कोई टेस्ट नहीं मिला। दूसरा शब्द लिखकर देखिए।</div>';
     }
     ["q", "fl"].forEach(function (id) { $(id).addEventListener("input", draw); });
-    if (pre && /^(kruti|inscript|en)$/.test(pre)) $("fl").value = pre;
+    if (pre && /^(kruti|inscript|en)$/.test(pre)) $("fl").value = pre; else if (pre) $("q").value = pre;
     draw();
   }
   VIEWS.aayog = function (id) {
