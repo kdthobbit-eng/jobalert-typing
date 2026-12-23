@@ -9,7 +9,7 @@
 <link rel="icon" href="../assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../shared/ui.css?v=24">
+<link rel="stylesheet" href="../shared/ui.css?v=25">
 <style>
 :root{
   --font:Nunito,"Noto Sans Devanagari",system-ui,sans-serif;--font-head:"Baloo 2","Noto Sans Devanagari",sans-serif;--font-hi:"Noto Sans Devanagari",sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace;
@@ -230,13 +230,28 @@ body.testing .side-res,body[data-page="result"] .side-res,body[data-page="mockre
 @media (max-width:370px){body.guest .s-hdr .rbtn.rb-res{display:none}}
 @media (max-width:400px){.wm{font-size:16px}.wm em{padding:2px 5px 0}}
 @media (max-width:340px){body.guest .wm em{display:none}}
+/* round 11: Job Alert links */
+.jl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.jl{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:20px;border:2px solid var(--sky2);background:var(--sky);color:var(--ink);text-decoration:none;min-width:0;box-shadow:0 4px 0 rgba(30,60,120,.05),0 10px 22px -16px rgba(30,60,120,.3);transition:transform .15s}
+.jl:hover{transform:translateY(-2px)}
+.jl>.ic:last-child{width:18px;height:18px;margin-left:auto;flex-shrink:0;color:var(--muted)}
+.jl-ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex-shrink:0;background:#fff;color:var(--blue);box-shadow:0 3px 0 rgba(30,60,120,.08)}
+.jl-ic .ic{width:24px;height:24px}
+.jl-yt,.so.jl-yt{color:#e0262b}.jl-send,.so.jl-send{color:#229ed9}.jl-wa,.so.jl-wa{color:#1faa53}.jl-phone,.so.jl-phone{color:#c58a00}.jl-mail,.so.jl-mail{color:#e0573a}
+.jl-t{display:flex;flex-direction:column;min-width:0}.jl-t b{font-weight:800;font-size:15px}.jl-t small{color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jl-list{display:grid;gap:10px;margin-top:12px}.ct-links .jl{padding:11px 13px}
+.s-social{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.so{width:38px;height:38px;border-radius:12px;background:#fff;display:grid;place-items:center;box-shadow:0 3px 0 var(--sky2);border:1.5px solid var(--sky2)}.so .ic{width:20px;height:20px}
+.s-fct{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0 0;font-size:13.5px}.s-fct a{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:700}.s-fct .ic{width:15px;height:15px;color:var(--blue)}
+@media (max-width:900px){.jl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.jl-grid{grid-template-columns:minmax(0,1fr);gap:10px}.jl{padding:11px 13px}.jl-ic{width:40px;height:40px}}
 </style>
 </head>
 <body>
-<script src="../shared/passages.js?v=24"></script>
-<script src="../shared/typing.js?v=24"></script>
-<script src="../shared/mocks.js?v=24"></script>
-<script src="../shared/app.js?v=24"></script>
+<script src="../shared/passages.js?v=25"></script>
+<script src="../shared/typing.js?v=25"></script>
+<script src="../shared/mocks.js?v=25"></script>
+<script src="../shared/app.js?v=25"></script>
 <script>JASite.init({ns:"s1",simple:true,theme:"light",brand:{name:"JobAlertTyping"}});</script>
 </body>
 </html>

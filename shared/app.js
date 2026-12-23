@@ -7,6 +7,9 @@
 
   /* ================= icons ================= */
   var ICONS = {
+    yt: '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.2 5 2.8-5 2.8z" fill="currentColor"/>',
+    wa: '<path d="M20 11.6a8 8 0 0 1-11.8 7L4 20l1.4-4.1A8 8 0 1 1 20 11.6z"/><path d="M9 8.6c.2 2.9 3 5.6 6 6l1-1.2-1.7-.9-.8.8c-1-.4-2-1.4-2.4-2.4l.8-.8-.9-1.7z"/>',
+    phone: '<path d="M5 3.5h3.2l1.6 4.2-2 1.3a11 11 0 0 0 5.2 5.2l1.3-2 4.2 1.6V17a2 2 0 0 1-2 2A15 15 0 0 1 3 5.5a2 2 0 0 1 2-2z"/>',
     home: '<path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/>',
     keyboard: '<rect x="2" y="6" width="20" height="12" rx="2.5"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',
     clip: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h4"/>',
@@ -827,7 +830,7 @@
   };
   VIEWS.contact = function () {
     html(head("संपर्क करें", "सवाल, सुझाव या कोई समस्या हो तो लिखें।", '<a href="#/">होम</a> / संपर्क') + '<div class="grid g2"><div class="card pad"><form id="f" class="form"><label class="field"><span>नाम</span><input name="name" required></label><label class="field"><span>मोबाइल या ईमेल</span><input name="from" required></label><label class="field"><span>संदेश</span><textarea name="msg" rows="5" required></textarea></label><button class="btn btn-p">' + ic("send") + ' भेजें</button><p class="ok" id="ok"></p></form></div>' +
-      '<div class="card pad"><h2>' + ic("send") + " Telegram चैनल</h2><p>नई भर्तियों, एडमिट कार्ड, रिज़ल्ट और रोज़ के टाइपिंग पैसेज की सूचना चैनल पर मिलती है।</p><p class=\"muted small\">चैनल का लिंक और संपर्क नंबर चैनल वाले की ओर से यहाँ जोड़ा जाएगा।</p></div></div>" + demoNote("डेमो: संदेश इसी ब्राउज़र में सेव होता है और Admin Panel में दिखता है।"));
+      '<div class="card pad ct-links"><h2>' + ic("send") + " Job Alert से जुड़ें</h2><p>नई भर्तियों, एडमिट कार्ड, रिज़ल्ट और नोट्स की सूचना इन चैनलों पर मिलती है।</p><div class=\"jl-list\">" + JA_LINKS.map(jaLink).join("") + "</div></div></div>" + demoNote("डेमो: संदेश इसी ब्राउज़र में सेव होता है और Admin Panel में दिखता है।"));
     $("f").onsubmit = function (ev) {
       ev.preventDefault(); var fd = new FormData(this), m = get("messages", []);
       m.unshift({ name: fd.get("name"), from: fd.get("from"), msg: fd.get("msg"), at: new Date().toISOString() }); put("messages", m.slice(0, 50));
@@ -939,17 +942,28 @@
   }
   function brandMark(b) { var n = b.name || "JobAlertTyping"; var m = n.match(/^(JobAlert)(Typing)$/); return m ? '<span class="wm"><b>JobAlert</b><em>Typing</em></span>' : '<span class="wm"><b>' + esc(n) + "</b></span>"; }
 
+  var JA_LINKS = [
+    ["yt", "YouTube", "@jobalert67", "https://www.youtube.com/@jobalert67", "rose"],
+    ["send", "Telegram चैनल", "@JobAlert678", "https://t.me/JobAlert678", "sky"],
+    ["send", "Study चैनल", "@jobalertstudy", "https://t.me/jobalertstudy", "lav"],
+    ["wa", "WhatsApp चैनल", "Job Alert", "https://whatsapp.com/channel/0029VamXh9i6buMGfrBHeJ2z", "mint"],
+    ["phone", "मोबाइल", "7880777471", "tel:+917880777471", "butter"],
+    ["mail", "ईमेल", "jobalert316@gmail.com", "mailto:jobalert316@gmail.com", "peach"]
+  ];
+  function jaLink(l) { var ext = /^https/.test(l[3]); return '<a class="jl t-' + l[4] + '" href="' + l[3] + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + '><span class="jl-ic jl-' + l[0] + '">' + ic(l[0]) + '</span><span class="jl-t"><b>' + esc(l[1]) + "</b><small>" + esc(l[2]) + "</small></span>" + ic("chev") + "</a>"; }
+  function joinBlock() { return '<section class="wrap s-sec s-join"><div class="s-head2"><div><h2>🔔 Job Alert से जुड़ें</h2><p>नई भर्ती, नोट्स और टाइपिंग की सूचना सबसे पहले पाने के लिए।</p></div></div><div class="jl-grid">' + JA_LINKS.map(jaLink).join("") + "</div></section>"; }
+  function socialRow() { return '<div class="s-social">' + JA_LINKS.map(function (l) { var ext = /^https/.test(l[3]); return '<a class="so jl-' + l[0] + '" href="' + l[3] + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + ' aria-label="' + esc(l[1]) + '" title="' + esc(l[1] + " · " + l[2]) + '">' + ic(l[0]) + "</a>"; }).join("") + "</div>"; }
   function sShell() {
     var b = C.brand || {};
     var nav = [["home", "होम", "#/"], ["exams", "आयोग व परीक्षाएँ", "#/exams"], ["daily", "<i class=\"dot\"></i> Live Typing", "#/daily"], ["mocks", "मॉक टेस्ट", "#/mocks"], ["leaderboard", "Leaderboard", "#/leaderboard"], ["courses", "Pricing", "#/courses"]];
-    var more = [["books", "book", "किताबें (Job Alert)", "#/books"], ["mocks", "clip", "मॉक टेस्ट", "#/mocks"], ["learn", "book", "टाइपिंग सीखें", "#/learn"], ["leaderboard", "trophy", "Leaderboard", "#/leaderboard"], ["jobs", "brief", "जॉब अलर्ट", "#/jobs"], ["dashboard", "user", "मेरा डैशबोर्ड", "#/dashboard"], ["custom", "pen", "अपना पैसेज", "#/custom"], ["faq", "file", "FAQ", "#/faq"], ["contact", "mail", "संपर्क", "#/contact"], ["admin", "gear", "Admin Panel", "#/admin"]];
+    var more = [["books", "book", "किताबें (Job Alert)", "#/books"], ["mocks", "clip", "मॉक टेस्ट", "#/mocks"], ["learn", "book", "टाइपिंग सीखें", "#/learn"], ["leaderboard", "trophy", "Leaderboard", "#/leaderboard"], ["jobs", "brief", "जॉब अलर्ट", "#/jobs"], ["dashboard", "user", "मेरा डैशबोर्ड", "#/dashboard"], ["custom", "pen", "अपना पैसेज", "#/custom"], ["faq", "file", "FAQ", "#/faq"], ["contact", "send", "Job Alert से जुड़ें / संपर्क", "#/contact"], ["admin", "gear", "Admin Panel", "#/admin"]];
     var logo = '<a class="logo" href="#/"><img src="../assets/logo-mark.png" alt="JobAlertTyping">' + brandMark(b) + "</a>";
     document.body.innerHTML =
       '<header class="hdr s-hdr"><div class="wrap hdr-in"><button class="iconbtn" id="menuBtn" aria-label="मेनू">' + ic("menu") + "</button>" + logo + '<nav class="nav">' + nav.map(function (n) { return '<a href="' + n[2] + '" data-nav="' + n[0] + '">' + n[1] + "</a>"; }).join("") + '</nav><div class="hdr-act"><a class="rbtn rb-res" href="#/results" aria-label="मेरे रिज़ल्ट" title="मेरे रिज़ल्ट">' + ic("chart") + '<span>मेरे रिज़ल्ट</span></a><div id="userBox"></div></div></div></header>' +
       '<aside class="drawer" id="drawer"><div class="dr-head">' + logo + '<button class="iconbtn" id="drClose" aria-label="बंद करें">' + ic("x") + '</button></div><div id="drawerUser" class="dr-user"></div><nav>' +
       [["home", "home", "होम", "#/"], ["exams", "keyboard", "आयोग व परीक्षाएँ", "#/exams"], ["daily", "zap", "Live Typing", "#/daily"], ["results", "chart", "मेरे रिज़ल्ट", "#/results"], ["courses", "award", "Pricing", "#/courses"]].concat(more).map(function (l) { return '<a href="' + l[3] + '" data-nav="' + l[0] + '">' + ic(l[1]) + "<span>" + l[2] + "</span>" + ic("chev", "ch") + "</a>"; }).join("") + '</nav></aside><div class="scrim" id="scrim"></div>' +
       '<main id="app"></main>' +
-      '<footer class="s-ftr"><svg class="s-wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30c120-30 240-30 360 0s240 30 360 0 240-30 360 0 240 30 360 0v30H0z"/></svg><div class="s-ftr-body"><div class="wrap s-ftr-in"><div class="s-fbrand">' + mascot("sm") + "<div>" + brandMark(b) + '<p>सरकारी परीक्षाओं की हिंदी और English टाइपिंग, रोज़ थोड़ा-थोड़ा।</p></div></div><div><h4>टाइपिंग</h4><a href="#/exams">आयोग व परीक्षाएँ</a><a href="#/results">मेरे रिज़ल्ट</a><a href="#/daily">Live Typing</a><a href="#/learn">टाइपिंग सीखें</a></div><div><h4>और</h4><a href="#/books">किताबें</a><a href="#/mocks">मॉक टेस्ट</a><a href="#/leaderboard">Leaderboard</a><a href="#/jobs">जॉब अलर्ट</a><a href="#/courses">Pricing</a></div><div><h4>मदद</h4><a href="#/about">हमारे बारे में</a><a href="#/faq">FAQ</a><a href="#/contact">संपर्क</a><a href="#/admin">Admin</a></div></div><div class="wrap s-ftr-bot">© ' + new Date().getFullYear() + " " + esc(b.name || "JobAlertTyping") + " · डेमो वेबसाइट</div></div></footer>" +
+      '<footer class="s-ftr"><svg class="s-wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30c120-30 240-30 360 0s240 30 360 0 240-30 360 0 240 30 360 0v30H0z"/></svg><div class="s-ftr-body"><div class="wrap s-ftr-in"><div class="s-fbrand">' + mascot("sm") + "<div>" + brandMark(b) + '<p>सरकारी परीक्षाओं की हिंदी और English टाइपिंग, रोज़ थोड़ा-थोड़ा।</p>' + socialRow() + '<p class="s-fct"><a href="tel:+917880777471">' + ic("phone") + ' 7880777471</a><a href="mailto:jobalert316@gmail.com">' + ic("mail") + ' jobalert316@gmail.com</a></p></div></div><div><h4>टाइपिंग</h4><a href="#/exams">आयोग व परीक्षाएँ</a><a href="#/results">मेरे रिज़ल्ट</a><a href="#/daily">Live Typing</a><a href="#/learn">टाइपिंग सीखें</a></div><div><h4>और</h4><a href="#/books">किताबें</a><a href="#/mocks">मॉक टेस्ट</a><a href="#/leaderboard">Leaderboard</a><a href="#/jobs">जॉब अलर्ट</a><a href="#/courses">Pricing</a></div><div><h4>मदद</h4><a href="#/about">हमारे बारे में</a><a href="#/faq">FAQ</a><a href="#/contact">संपर्क</a><a href="#/admin">Admin</a></div></div><div class="wrap s-ftr-bot">© ' + new Date().getFullYear() + " " + esc(b.name || "JobAlertTyping") + " · डेमो वेबसाइट</div></div></footer>" +
       '<nav class="bnav">' + [["home", "home", "होम", "#/"], ["exams", "grid", "आयोग", "#/exams"], ["daily", "zap", "Live", "#/daily"], ["mocks", "clip", "मॉक", "#/mocks"], ["dashboard", "user", "प्रोफ़ाइल", "#/dashboard"]].map(function (l) { return '<a href="' + l[3] + '" data-nav="' + l[0] + '">' + ic(l[1]) + "<span>" + l[2] + "</span></a>"; }).join("") + "</nav>" + '<a class="side-res" href="#/results" data-nav="results">' + ic("chart") + "<span>मेरे रिज़ल्ट</span></a>";
     $app = $("app");
     function close() { document.body.classList.remove("menu-open"); }
@@ -995,7 +1009,7 @@
       '<section class="wrap s-sec"><div class="s-steps">' + steps.map(function (s, i) { return '<div class="s-step t-' + s[0] + '"><i>' + (i + 1) + "</i>" + ic(s[1]) + "<b>" + s[2] + "</b><p>" + s[3] + "</p></div>"; }).join("") + "</div></section>" +
       '<section class="wrap s-sec"><div class="s-board card"><div class="s-board-h"><div><h2>🏁 स्पीड बोर्ड</h2><p>छात्रों के हाल के टेस्ट: Gross और Net speed।</p></div><a class="btn s-soft" href="#/leaderboard">पूरा Leaderboard ' + ic("arrow") + '</a></div><div id="rtHome"></div></div></section>' +
       '<section class="wrap s-sec"><div class="s-feats">' + feats.map(function (f) { return '<div class="s-feat t-' + f[0] + '"><b>' + f[1] + "</b><span>" + f[2] + "</span></div>"; }).join("") + "</div></section>" +
-      '<section class="wrap s-sec"><div class="s-tiles"><a class="s-tile t-peach" href="#/leaderboard">' + ic("trophy") + '<b>Leaderboard</b><p>टॉप टाइपिस्ट और All India Rank</p></a><a class="s-tile t-mint" href="#/mocks">' + ic("clip") + '<b>मॉक टेस्ट</b><p>GK, कंप्यूटर, हिंदी, Reasoning, रैंक के साथ</p></a><a class="s-tile t-butter" href="#/learn">' + ic("book") + "<b>टाइपिंग सीखें</b><p>होम रो से वाक्य तक, स्क्रीन कीबोर्ड के साथ</p></a></div></section>" + bookStrip(), true);
+      '<section class="wrap s-sec"><div class="s-tiles"><a class="s-tile t-peach" href="#/leaderboard">' + ic("trophy") + '<b>Leaderboard</b><p>टॉप टाइपिस्ट और All India Rank</p></a><a class="s-tile t-mint" href="#/mocks">' + ic("clip") + '<b>मॉक टेस्ट</b><p>GK, कंप्यूटर, हिंदी, Reasoning, रैंक के साथ</p></a><a class="s-tile t-butter" href="#/learn">' + ic("book") + "<b>टाइपिंग सीखें</b><p>होम रो से वाक्य तक, स्क्रीन कीबोर्ड के साथ</p></a></div></section>" + bookStrip() + joinBlock(), true);
     bindTable($("rtHome"), resultRows(), 5);
     runStrip($("bmq"));
     $("hsf").onsubmit = function (ev) { ev.preventDefault(); var q = $("hsq").value.trim(); location.hash = "#/exams/" + encodeURIComponent(q || ""); };
