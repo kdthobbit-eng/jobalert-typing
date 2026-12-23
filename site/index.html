@@ -9,7 +9,7 @@
 <link rel="icon" href="../assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../shared/ui.css?v=21">
+<link rel="stylesheet" href="../shared/ui.css?v=22">
 <style>
 :root{
   --font:Nunito,"Noto Sans Devanagari",system-ui,sans-serif;--font-head:"Baloo 2","Noto Sans Devanagari",sans-serif;--font-hi:"Noto Sans Devanagari",sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace;
@@ -197,13 +197,27 @@ body.testing .side-res,body[data-page="result"] .side-res,body[data-page="mockre
 @media (max-width:900px){.s-search{margin-left:auto;margin-right:auto}}
 @media (max-width:640px){.s-live-wrap{padding-top:12px}.s-live{flex-wrap:wrap;gap:10px;padding:12px 14px}.lv-txt{flex-basis:calc(100% - 100px)}.lv-txt b{font-size:16px}.lv-txt small{font-size:12px;white-space:normal}.lv-go{width:100%;justify-content:center;padding:8px}
  .s-search .btn{padding:8px 12px}.s-search input{font-size:14px}.s-filter-top{flex-wrap:wrap}.s-filter-top input{flex-basis:calc(100% - 40px)}}
+
+/* round 9: books */
+.bk-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.bk-grid>*{min-width:0}
+.bk{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:22px;border-width:2px;border-style:solid;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 10px 24px -22px rgba(16,39,90,.5)}
+.bk-img{display:block;background:#fff;border-radius:16px;padding:10px;aspect-ratio:1/1;overflow:hidden}
+.bk-img img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .2s}.bk-img:hover img{transform:scale(1.03)}
+.bk-by{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--muted);margin-top:4px}
+.bk-n{font-family:var(--font-head);font-size:15px;line-height:1.35;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:3.9em}
+.bk-p{font-family:var(--font-head);font-weight:800;font-size:22px;color:var(--blue)}
+.bk-go{margin-top:auto}
+.bk-note{text-align:center;margin-top:18px}
+@media (max-width:1180px){.bk-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.bk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.bk-grid{gap:10px}.bk{padding:10px;border-radius:18px}.bk-n{font-size:13.5px}.bk-p{font-size:19px}.bk-go{font-size:12.5px;padding:6px 10px;align-self:stretch;justify-content:center}}
 </style>
 </head>
 <body>
-<script src="../shared/passages.js?v=21"></script>
-<script src="../shared/typing.js?v=21"></script>
-<script src="../shared/mocks.js?v=21"></script>
-<script src="../shared/app.js?v=21"></script>
+<script src="../shared/passages.js?v=22"></script>
+<script src="../shared/typing.js?v=22"></script>
+<script src="../shared/mocks.js?v=22"></script>
+<script src="../shared/app.js?v=22"></script>
 <script>JASite.init({ns:"s1",simple:true,theme:"light",brand:{name:"JobAlertTyping"}});</script>
 </body>
 </html>
