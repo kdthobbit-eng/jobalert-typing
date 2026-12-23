@@ -1,0 +1,19 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Header check</title>
+<style>body{font:14px system-ui;margin:10px}pre{background:#f4f6fa;padding:8px;font-size:12px;white-space:pre-wrap}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start}iframe{border:1px solid #999;background:#fff}.f{font-size:12px}</style></head><body>
+<p>हेडर जाँच (डेवलपर के लिए)। <span id="st">चल रहा है…</span></p><pre id="out"></pre><div class="row" id="fr"></div>
+<script>
+var W=[320,360,375,390,412,430,480], KEY="ja_s1_session", saved=localStorage.getItem(KEY), out=document.getElementById("out");
+var mode=(location.hash||"#guest").slice(1);
+function vis(e){if(!e)return null;var r=e.getBoundingClientRect(),cs=e.ownerDocument.defaultView.getComputedStyle(e);return(cs.display==="none"||r.width===0)?null:r}
+function measure(f,w){var d=f.contentDocument,q=function(s){return d.querySelector(s)};
+ var parts=[["menu",q("#menuBtn")],["logo",q(".s-hdr .logo")],["wm",q(".s-hdr .wm")],["res",q(".s-hdr .rb-res")],["user",q("#userBox")]].map(function(p){return[p[0],vis(p[1])]}).filter(function(p){return p[1]});
+ var bad=[];for(var i=0;i<parts.length;i++)for(var j=i+1;j<parts.length;j++){var a=parts[i],b=parts[j];if(a[0]==="logo"&&b[0]==="wm")continue;if(a[1].right>b[1].left+0.5&&b[1].right>a[1].left+0.5)bad.push(a[0]+"×"+b[0]+" "+Math.round(a[1].right-b[1].left)+"px")}
+ var sw=d.documentElement.scrollWidth,cw=d.documentElement.clientWidth;
+ var wm=vis(q(".s-hdr .wm")),u=vis(q("#userBox"));
+ return w+"px: "+(bad.length?"OVERLAP "+bad.join(", "):"ठीक")+" | पेज चौड़ाई "+sw+"/"+cw+(sw>cw?" साइड-स्क्रॉल!":"")+" | लोगो के बाद खाली "+(wm&&u?Math.round(u.left-wm.right):"?")+"px | res "+(vis(q(".s-hdr .rb-res"))?"दिखता":"छिपा")+" | strip "+(q("#bmq")?"है":"नहीं");
+}
+if(mode==="guest")localStorage.removeItem(KEY);
+var fr=document.getElementById("fr"),left=W.length,lines=[];
+W.forEach(function(w,k){var box=document.createElement("div");box.innerHTML='<div class="f">'+w+'px</div>';var f=document.createElement("iframe");f.width=w;f.height=150;f.src="../site/?v=23&qa="+mode+"#/";box.appendChild(f);fr.appendChild(box);
+ f.onload=function(){setTimeout(function(){lines[k]=measure(f,w);if(--left===0){out.textContent=mode+"\n"+lines.join("\n");if(saved!==null)localStorage.setItem(KEY,saved);document.getElementById("st").textContent="पूरा ("+mode+")";}},1500)}});
+</script></body></html>

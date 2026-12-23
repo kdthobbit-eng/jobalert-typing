@@ -9,7 +9,7 @@
 <link rel="icon" href="../assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../shared/ui.css?v=22">
+<link rel="stylesheet" href="../shared/ui.css?v=23">
 <style>
 :root{
   --font:Nunito,"Noto Sans Devanagari",system-ui,sans-serif;--font-head:"Baloo 2","Noto Sans Devanagari",sans-serif;--font-hi:"Noto Sans Devanagari",sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace;
@@ -211,13 +211,32 @@ body.testing .side-res,body[data-page="result"] .side-res,body[data-page="mockre
 @media (max-width:1180px){.bk-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:900px){.bk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.bk-grid{gap:10px}.bk{padding:10px;border-radius:18px}.bk-n{font-size:13.5px}.bk-p{font-size:19px}.bk-go{font-size:12.5px;padding:6px 10px;align-self:stretch;justify-content:center}}
+/* round 10: home book strip + phone header fit */
+.s-bks .s-head2{margin-bottom:12px}
+.bm{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain;padding:6px 0 14px;max-width:100%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%)}
+.bm::-webkit-scrollbar{display:none}
+.bm-track,.bm-dup{display:flex;width:max-content}
+.bm-c{flex:0 0 168px;width:168px;margin-right:14px;display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:20px;border:2px solid var(--sky2);background:var(--sky);color:var(--ink);text-decoration:none;box-shadow:0 4px 0 rgba(30,60,120,.06),0 10px 24px -14px rgba(30,60,120,.25);transition:transform .15s}
+.bm-c:hover{transform:translateY(-3px)}
+.bm-img{display:block;background:#fff;border-radius:14px;aspect-ratio:1/1;overflow:hidden}
+.bm-img img{width:100%;height:100%;object-fit:contain;display:block;-webkit-user-drag:none;user-select:none}
+.bm-n{font-weight:800;font-size:13.5px;line-height:1.3;min-height:2.6em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bm-row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.bm-row b{font-family:var(--font-head);font-size:19px;color:var(--blue);font-weight:800}
+.bm-go{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:800;background:#fff;border-radius:999px;padding:4px 9px;border:1.5px solid rgba(30,60,120,.12)}.bm-go .ic{width:12px;height:12px}
+.bm-still .bm-dup{display:none}
+@media (max-width:640px){.bm-c{flex-basis:146px;width:146px;margin-right:12px;padding:8px}.bm-n{font-size:12.5px}.bm-row b{font-size:17px}}
+@media (max-width:480px){.s-hdr .hdr-in{gap:8px}.s-hdr #menuBtn{width:38px;height:38px}.s-hdr .logo{gap:7px;min-width:0}.s-hdr .logo img{width:32px;height:32px}.wm{font-size:17px}.wm em{padding:2px 6px 0}.rbtn.rb-res{width:34px;height:34px;margin-right:4px}.s-hdr .ubtn.solid{padding:5px 10px;font-size:12.5px}.hdr-act{flex-shrink:0;gap:0}}
+@media (max-width:420px){body.guest .s-hdr .rbtn.rb-res{display:none}}
+@media (max-width:400px){.wm{font-size:16px}.wm em{padding:2px 5px 0}}
+@media (max-width:340px){.wm em{display:none}}
 </style>
 </head>
 <body>
-<script src="../shared/passages.js?v=22"></script>
-<script src="../shared/typing.js?v=22"></script>
-<script src="../shared/mocks.js?v=22"></script>
-<script src="../shared/app.js?v=22"></script>
+<script src="../shared/passages.js?v=23"></script>
+<script src="../shared/typing.js?v=23"></script>
+<script src="../shared/mocks.js?v=23"></script>
+<script src="../shared/app.js?v=23"></script>
 <script>JASite.init({ns:"s1",simple:true,theme:"light",brand:{name:"JobAlertTyping"}});</script>
 </body>
 </html>

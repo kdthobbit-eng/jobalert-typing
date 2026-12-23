@@ -223,6 +223,7 @@
   }
   function updateUserBox() {
     var u = user(), el = $("userBox");
+    document.body.classList.toggle("guest", !u);
     if (!el) return;
     el.innerHTML = u ? '<a href="#/dashboard" class="ubtn user"><span class="av">' + esc(u.name.charAt(0).toUpperCase()) + "</span><span class=\"un\">" + esc(u.name.split(" ")[0]) + "</span></a>"
       : '<a href="#/login" class="ubtn ghost">Login</a><a href="#/register" class="ubtn solid">फ्री रजिस्टर</a>';
@@ -994,8 +995,9 @@
       '<section class="wrap s-sec"><div class="s-steps">' + steps.map(function (s, i) { return '<div class="s-step t-' + s[0] + '"><i>' + (i + 1) + "</i>" + ic(s[1]) + "<b>" + s[2] + "</b><p>" + s[3] + "</p></div>"; }).join("") + "</div></section>" +
       '<section class="wrap s-sec"><div class="s-board card"><div class="s-board-h"><div><h2>🏁 स्पीड बोर्ड</h2><p>छात्रों के हाल के टेस्ट: Gross और Net speed।</p></div><a class="btn s-soft" href="#/leaderboard">पूरा Leaderboard ' + ic("arrow") + '</a></div><div id="rtHome"></div></div></section>' +
       '<section class="wrap s-sec"><div class="s-feats">' + feats.map(function (f) { return '<div class="s-feat t-' + f[0] + '"><b>' + f[1] + "</b><span>" + f[2] + "</span></div>"; }).join("") + "</div></section>" +
-      '<section class="wrap s-sec"><div class="s-tiles"><a class="s-tile t-peach" href="#/leaderboard">' + ic("trophy") + '<b>Leaderboard</b><p>टॉप टाइपिस्ट और All India Rank</p></a><a class="s-tile t-mint" href="#/mocks">' + ic("clip") + '<b>मॉक टेस्ट</b><p>GK, कंप्यूटर, हिंदी, Reasoning, रैंक के साथ</p></a><a class="s-tile t-butter" href="#/learn">' + ic("book") + "<b>टाइपिंग सीखें</b><p>होम रो से वाक्य तक, स्क्रीन कीबोर्ड के साथ</p></a></div></section>", true);
+      '<section class="wrap s-sec"><div class="s-tiles"><a class="s-tile t-peach" href="#/leaderboard">' + ic("trophy") + '<b>Leaderboard</b><p>टॉप टाइपिस्ट और All India Rank</p></a><a class="s-tile t-mint" href="#/mocks">' + ic("clip") + '<b>मॉक टेस्ट</b><p>GK, कंप्यूटर, हिंदी, Reasoning, रैंक के साथ</p></a><a class="s-tile t-butter" href="#/learn">' + ic("book") + "<b>टाइपिंग सीखें</b><p>होम रो से वाक्य तक, स्क्रीन कीबोर्ड के साथ</p></a></div></section>" + bookStrip(), true);
     bindTable($("rtHome"), resultRows(), 5);
+    runStrip($("bmq"));
     $("hsf").onsubmit = function (ev) { ev.preventDefault(); var q = $("hsq").value.trim(); location.hash = "#/exams/" + encodeURIComponent(q || ""); };
   }
   function sExams(pre) {
@@ -1044,20 +1046,52 @@
 
   var BH = "https://www.bookhaat.com/", BHI = BH + "cdn/shop/files/";
   var BOOKS = [
-    ["UP Super TET 2026 | UP Sahayak Adhyapak Prathmik Star (Class 1-5) 12 Practice Sets Book | Job Alert", 135, "up-super-tet-2026-up-sahayak-adhyapak-prathmik-star-class-1-5-12-practice-sets-book-job-alert", "JAFront.jpg?v=1791361074"],
-    ["The Complete Computer Concept & Information Technology (Concept + One Liner) | Job Alert | 1st Edition 2026-27", 285, "the-complete-computer-concept-information-technology-concept-one-liner-job-alert-1st-edition-2026-27", "img4.jpg?v=1782977475"],
-    ["Job Alert Uttar Pradesh Samanya Gyan (UP Special) + The Complete Computer Concept & Information Technology Combo Book | UPSSSC, UP Police, RO/ARO, Lekhpal Exam Preparation", 599, "job-alert-uttar-pradesh-samanya-gyan-up-special-computer-concept-information-technology-combo-book", "BlueandWhiteModernProfessionalSoftwareDevelopmentServicesInstagramPost.png?v=1783363772"],
-    ["Uttar Pradesh Samanya Gyan Subjective Book by Job Alert | Third Edition", 325, "uttar-pradesh-samanya-gyan-subjective-book-by-job-alert-third-edition", "upspecialSubjectiveJobAlertbooksample_page-000116_c0a8ab6d-ef8b-4994-a24a-9208035aa381.jpg?v=1782975107"],
-    ["Job Alert Uttar Pradesh Vastu Nishth Prashn Sangrah + The Complete Computer Concept & Information Technology Combo Book | UPSSSC, UP Police, RO/ARO, UPPSC Exam Preparation", 549, "job-alert-uttar-pradesh-vastu-nishth-prashn-sangrah-the-complete-computer-concept-information-technology-combo-book", "BlueandWhiteModernProfessionalSoftwareDevelopmentServicesInstagramPost_1.png?v=1783364888"],
-    ["Uttar Pradesh Objective (1400+ Adhyaywar Vastunishth Prashn) | Samiksha Shikhar | Job Alert", 265, "uttar-pradesh-objective-1400-adhyaywar-vastunishth-prashn-samiksha-shikhar-job-alert", "upspecialobjectivebookJOBALERTsample_page-0002.jpg?v=1782978606"],
-    ["Job Alert UP Special & Computer Combo (Set of 3 Books) 2026-27 | UP GK Subjective + 1400 Objective MCQs + Complete Computer Concept & IT", 826, "job-alert-up-special-and-computer-combo-3-books-set", "BuyBooksOn_848392d6-94b0-438b-b448-c98ec7a50cba.png?v=1789126490"],
-    ["Uttar Pradesh Objective (1400+ Adhyaywar Vastunishth Prashn) & Uttar Pradesh Samanya Gyan Subjective Combo Set (3rd Edition) by Job Alert with Aman Sir", 590, "uttar-pradesh-objective-1400-adhyaywar-vastunishth-prashn-uttar-pradesh-samanya-gyan-subjective-combo-set", "Untitleddesign_31.png?v=1787138693"]
+    ["UP Super TET 2026 | UP Sahayak Adhyapak Prathmik Star (Class 1-5) 12 Practice Sets Book | Job Alert", 135, "up-super-tet-2026-up-sahayak-adhyapak-prathmik-star-class-1-5-12-practice-sets-book-job-alert", "JAFront.jpg?v=1791361074", "UP Super TET · 12 प्रैक्टिस सेट"],
+    ["The Complete Computer Concept & Information Technology (Concept + One Liner) | Job Alert | 1st Edition 2026-27", 285, "the-complete-computer-concept-information-technology-concept-one-liner-job-alert-1st-edition-2026-27", "img4.jpg?v=1782977475", "Computer Concept & IT"],
+    ["Job Alert Uttar Pradesh Samanya Gyan (UP Special) + The Complete Computer Concept & Information Technology Combo Book | UPSSSC, UP Police, RO/ARO, Lekhpal Exam Preparation", 599, "job-alert-uttar-pradesh-samanya-gyan-up-special-computer-concept-information-technology-combo-book", "BlueandWhiteModernProfessionalSoftwareDevelopmentServicesInstagramPost.png?v=1783363772", "UP सामान्य ज्ञान + Computer कॉम्बो"],
+    ["Uttar Pradesh Samanya Gyan Subjective Book by Job Alert | Third Edition", 325, "uttar-pradesh-samanya-gyan-subjective-book-by-job-alert-third-edition", "upspecialSubjectiveJobAlertbooksample_page-000116_c0a8ab6d-ef8b-4994-a24a-9208035aa381.jpg?v=1782975107", "UP सामान्य ज्ञान Subjective"],
+    ["Job Alert Uttar Pradesh Vastu Nishth Prashn Sangrah + The Complete Computer Concept & Information Technology Combo Book | UPSSSC, UP Police, RO/ARO, UPPSC Exam Preparation", 549, "job-alert-uttar-pradesh-vastu-nishth-prashn-sangrah-the-complete-computer-concept-information-technology-combo-book", "BlueandWhiteModernProfessionalSoftwareDevelopmentServicesInstagramPost_1.png?v=1783364888", "UP वस्तुनिष्ठ प्रश्न संग्रह + Computer"],
+    ["Uttar Pradesh Objective (1400+ Adhyaywar Vastunishth Prashn) | Samiksha Shikhar | Job Alert", 265, "uttar-pradesh-objective-1400-adhyaywar-vastunishth-prashn-samiksha-shikhar-job-alert", "upspecialobjectivebookJOBALERTsample_page-0002.jpg?v=1782978606", "UP Objective · 1400+ प्रश्न"],
+    ["Job Alert UP Special & Computer Combo (Set of 3 Books) 2026-27 | UP GK Subjective + 1400 Objective MCQs + Complete Computer Concept & IT", 826, "job-alert-up-special-and-computer-combo-3-books-set", "BuyBooksOn_848392d6-94b0-438b-b448-c98ec7a50cba.png?v=1789126490", "UP Special + Computer · 3 किताबें"],
+    ["Uttar Pradesh Objective (1400+ Adhyaywar Vastunishth Prashn) & Uttar Pradesh Samanya Gyan Subjective Combo Set (3rd Edition) by Job Alert with Aman Sir", 590, "uttar-pradesh-objective-1400-adhyaywar-vastunishth-prashn-uttar-pradesh-samanya-gyan-subjective-combo-set", "Untitleddesign_31.png?v=1787138693", "UP Objective + सामान्य ज्ञान कॉम्बो"]
   ];
+  var BK_TINTS = ["sky", "peach", "mint", "butter", "lav", "rose", "aqua", "blush"];
+  function bookUrl(b) { return BH + "products/" + b[2]; }
+  function bookStrip() {
+    function card(b, i, dup) {
+      return '<a class="bm-c t-' + BK_TINTS[i % 8] + '" href="' + bookUrl(b) + '" target="_blank" rel="noopener"' + (dup ? ' tabindex="-1" aria-hidden="true"' : "") + '><span class="bm-img"><img src="' + BHI + b[3] + '&width=240" alt="' + (dup ? "" : esc(b[4])) + '" loading="lazy" width="240" height="240" draggable="false"></span><span class="bm-n">' + esc(b[4]) + '</span><span class="bm-row"><b>₹' + b[1] + '</b><span class="bm-go">खरीदें ' + ic("arrow") + "</span></span></a>";
+    }
+    return '<section class="wrap s-sec s-bks"><div class="s-head2"><div><h2>📚 Job Alert की किताबें</h2><p>UPSSSC, UP Police, RO/ARO और कंप्यूटर की तैयारी के लिए। Book Haat पर मिलती हैं।</p></div><a class="s-more" href="#/books">सभी किताबें ' + ic("arrow") + '</a></div>' +
+      '<div class="bm" id="bmq" aria-label="Job Alert की किताबें"><div class="bm-track">' + BOOKS.map(function (b, i) { return card(b, i); }).join("") + '<span class="bm-dup">' + BOOKS.map(function (b, i) { return card(b, i, true); }).join("") + "</span></div></div></section>";
+  }
+  function runStrip(el) {
+    if (!el) return;
+    var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) { el.classList.add("bm-still"); return; }
+    var pos = 0, last = 0, hold = 0, hover = false, SPEED = 32;
+    function half() { var d = el.querySelector(".bm-dup"); return d ? d.offsetLeft - el.querySelector(".bm-track").offsetLeft : 0; }
+    function stop() { hold = Date.now() + 2500; }
+    el.addEventListener("mouseenter", function () { hover = true; });
+    el.addEventListener("mouseleave", function () { hover = false; });
+    ["touchstart", "pointerdown", "wheel", "focusin"].forEach(function (e) { el.addEventListener(e, stop, { passive: true }); });
+    el.addEventListener("touchend", stop, { passive: true });
+    el.addEventListener("scroll", function () { if (hover || Date.now() < hold) pos = el.scrollLeft; }, { passive: true });
+    function tick(t) {
+      if (!el.isConnected) return;
+      var dt = last ? Math.min(t - last, 64) : 0; last = t;
+      if (!hover && Date.now() >= hold) {
+        var h = half();
+        if (h > 0) { pos += SPEED * dt / 1000; if (pos >= h) pos -= h; if (pos < 0) pos += h; el.scrollLeft = pos; }
+      } else { var h2 = half(); if (h2 > 0 && el.scrollLeft >= h2) { el.scrollLeft -= h2; } pos = el.scrollLeft; }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
   VIEWS.books = function () {
-    var tints = ["sky", "peach", "mint", "butter", "lav", "rose", "aqua", "blush"];
+    var tints = BK_TINTS;
     html('<div class="s-pagehead">' + mascot("tiny") + '<h1>Job Alert की किताबें</h1><p>UPSSSC, UP Police, RO/ARO, Super TET और कंप्यूटर की तैयारी के लिए। किताब Book Haat से खरीदी जाती है।</p></div>' +
       '<div class="bk-grid">' + BOOKS.map(function (b, i) {
-        var url = BH + "products/" + b[2];
+        var url = bookUrl(b);
         return '<div class="bk t-' + tints[i % tints.length] + '"><a class="bk-img" href="' + url + '" target="_blank" rel="noopener"><img src="' + BHI + b[3] + '&width=400" alt="' + esc(b[0]) + '" loading="lazy" width="400" height="400"></a><small class="bk-by">JOB ALERT</small><b class="bk-n" title="' + esc(b[0]) + '">' + esc(b[0]) + '</b><div class="bk-p">₹' + b[1] + '</div><a class="xc-go bk-go" href="' + url + '" target="_blank" rel="noopener">Book Haat पर खरीदें ' + ic("arrow") + "</a></div>";
       }).join("") + "</div>" +
       '<p class="muted small bk-note">दाम Book Haat पर 23 Dec 2026 को देखे गए थे। ऑर्डर और पेमेंट Book Haat की साइट पर होता है।</p>');
