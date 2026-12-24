@@ -14,6 +14,6 @@ function measure(f,w){var d=f.contentDocument,q=function(s){return d.querySelect
 }
 if(mode==="guest")localStorage.removeItem(KEY);
 var fr=document.getElementById("fr"),left=W.length,lines=[];
-W.forEach(function(w,k){var box=document.createElement("div");box.innerHTML='<div class="f">'+w+'px</div>';var f=document.createElement("iframe");f.width=w;f.height=150;f.src="../site/?v=27&qa="+mode+"#/";box.appendChild(f);fr.appendChild(box);
+W.forEach(function(w,k){var box=document.createElement("div");box.innerHTML='<div class="f">'+w+'px</div>';var f=document.createElement("iframe");f.width=w;f.height=150;f.src="../site/?v=28&qa="+mode+"#/";box.appendChild(f);fr.appendChild(box);
  f.onload=function(){setTimeout(function(){lines[k]=measure(f,w);if(--left===0){out.textContent=mode+"\n"+lines.join("\n");if(saved!==null)localStorage.setItem(KEY,saved);document.getElementById("st").textContent="पूरा ("+mode+")";}},1500)}});
 </script></body></html>

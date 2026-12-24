@@ -195,6 +195,7 @@
     if (current && current.destroy) current.destroy();
     current = null;
     var h = (location.hash || "#/").replace(/^#\/?/, ""), parts = h.split("/").map(decodeURIComponent), name = parts[0] || "home";
+    if (C.simple && /^(mocks|mock|mockresult)$/.test(name)) { location.replace(MOCK_URL); return; }
     var view = VIEWS[name] || VIEWS.notfound;
     document.body.setAttribute("data-page", name);
     document.body.classList.remove("menu-open", "testing");
@@ -203,7 +204,13 @@
     var g = C.simple ? (SGROUP[name] || name) : (GROUP[name] || name);
     [].forEach.call(document.querySelectorAll("[data-nav]"), function (a) { a.classList.toggle("active", a.getAttribute("data-nav") === g); });
     updateUserBox();
+    if (C.simple) mockLinks();
     window.scrollTo(0, 0);
+  }
+  var MOCK_URL = "https://jobalert678.blogspot.com/";
+  function mockLinks() {
+    [].forEach.call(document.querySelectorAll('a[href="#/mocks"], a[href^="#/mock/"], a[href^="#/mockresult/"]'), function (a) { a.href = MOCK_URL; a.target = "_blank"; a.rel = "noopener"; a.removeAttribute("data-nav"); });
+    [].forEach.call(document.querySelectorAll('a[href="#/leaderboard/mock"]'), function (a) { a.remove(); });
   }
   function html(s, full) { $app.innerHTML = full ? s : '<div class="wrap page">' + s + "</div>"; }
   function on(sel, ev, fn) { [].forEach.call($app.querySelectorAll(sel), function (el) { el.addEventListener(ev, fn); }); }
@@ -710,7 +717,7 @@
       '<div class="grid g6 kpis"><div class="card kpi"><span>टाइपिंग टेस्ट</span><b>' + list.length + '</b></div><div class="card kpi"><span>Best net speed</span><b>' + (best ? n2(best.net) : "—") + '</b></div><div class="card kpi"><span>औसत speed</span><b>' + (list.length ? n2(avg) : "—") + '</b></div><div class="card kpi"><span>मॉक दिए</span><b>' + ml.length + '</b></div><div class="card kpi"><span>Best AIR*</span><b>' + (best ? "#" + inr(typingRank(best).rank) : "—") + '</b></div><div class="card kpi"><span>' + ic("flame") + ' Streak</span><b>' + streak + " दिन</b></div></div>" +
       '<div class="grid g2-1"><div class="card pad"><div class="sec-head sm"><h2>Net speed प्रगति</h2><span class="muted small">पिछले ' + trend.length + " टेस्ट</span></div>" + spark(trend, ["पहला", "नया"]) + '</div><div class="card pad"><h2>पाठ प्रगति</h2>' + ["kruti", "inscript", "en"].map(function (l) { var c = LESSONS[l].filter(function (_, i) { return lessons[l + i]; }).length; return '<div class="prog-row"><span>' + LAYOUT[l] + "</span><div class=\"bar\"><i style=\"width:" + (c / LESSONS[l].length * 100) + '%"></i></div><b>' + c + "/" + LESSONS[l].length + "</b></div>"; }).join("") + '<a class="btn btn-g sm" href="#/learn">पाठ जारी रखें</a></div></div>' +
       '<div class="grid g3 sec"><a class="card tool" href="#/daily"><span class="q-ic hot">' + ic("zap") + '</span><b>Daily Live</b><p>आज का पैसेज, आज की रैंक।</p></a><a class="card tool" href="#/mocks"><span class="q-ic">' + ic("clip") + "</span><b>मॉक टेस्ट</b><p>" + (bestM ? "आपका best: " + f2(bestM.score) + "/" + bestM.max : "पहला मॉक दें") + '</p></a><a class="card tool" href="#/leaderboard"><span class="q-ic">' + ic("trophy") + "</span><b>Leaderboard</b><p>देखें आप कहाँ हैं।</p></a></div>" +
-      '<div class="sec"><div class="sec-head"><h2>मेरे टाइपिंग नतीजे</h2></div>' + historyTable(list.slice(0, 10)) + '</div><div class="sec"><div class="sec-head"><h2>मेरे मॉक नतीजे</h2></div>' + mockTable(ml.slice(0, 10)) + "</div>");
+      '<div class="sec"><div class="sec-head"><h2>मेरे टाइपिंग नतीजे</h2></div>' + historyTable(list.slice(0, 10)) + '</div>' + (C.simple ? "" : '<div class="sec"><div class="sec-head"><h2>मेरे मॉक नतीजे</h2></div>' + mockTable(ml.slice(0, 10)) + "</div>"));
     $("out").onclick = function () { put("session", null); toast("आप logout हो गए"); go("#/"); };
   };
 
@@ -983,7 +990,7 @@
     { id: "ssc", short: "SSC", name: "कर्मचारी चयन आयोग", ini: "SSC", tint: "mint", posts: [["ssc", "CHSL / CGL स्किल टेस्ट (DEST)"], ["deo", "CHSL DEO स्पीड टेस्ट"]] },
     { id: "police", short: "UP Police", name: "पुलिस भर्ती एवं प्रोन्नति बोर्ड", ini: "UPP", tint: "butter", posts: [["police", "लिपिक / ASI (लिपिक)"]] },
     { id: "cpct", short: "CPCT", name: "कंप्यूटर दक्षता प्रमाणन टेस्ट", ini: "CP", tint: "lav", posts: [["cpct", "CPCT टाइपिंग"]] },
-    { id: "long", short: "लंबा अभ्यास", name: "20 मिनट Endurance टेस्ट", ini: "20", tint: "rose", posts: [["endurance", "लंबा पैसेज टेस्ट"]] }
+    { id: "long", short: "Long Passage", name: "20 मिनट के बड़े पैसेज वाले टेस्ट", ini: "20", tint: "rose", posts: [["endurance", "लंबा पैसेज टेस्ट"]] }
   ];
   function aayog(id) { return AAYOG.filter(function (a) { return a.id === id; })[0]; }
   function aTests(a) { var ids = a.posts.map(function (p) { return p[0]; }); return visibleTests().filter(function (t) { return ids.indexOf(t.exam) >= 0; }); }
@@ -1000,7 +1007,7 @@
     var dp = daily ? passage(daily.pid) : null;
     var live = daily ? '<section class="wrap s-live-wrap"><a class="s-live" href="#/daily"><span class="lv-pill"><i class="dot"></i> LIVE</span><span class="lv-txt"><b>आज का Live Typing पैसेज</b><small>' + esc(dp ? dp.title : daily.title) + " · " + LAYOUT[daily.layout] + " · " + daily.min + ' मिनट · सबके लिए एक ही पैसेज</small></span><span class="lv-go">अभी टाइप करें ' + ic("arrow") + "</span></a></section>" : "";
     var srch = '<form class="s-search" id="hsf" role="search"><span class="ss-ic">' + ic("search") + '</span><input id="hsq" placeholder="टेस्ट खोजें, जैसे UPSSSC, कोर्ट, SSC, मंगल" aria-label="टेस्ट खोजें"><button class="btn s-main">खोजें</button></form>';
-    html(live + '<section class="s-hero"><div class="wrap s-hero-in"><div class="s-hero-txt"><span class="s-hi">👋 नमस्ते! मैं Keyu हूँ, आपका टाइपिंग साथी</span><h1>टाइपिंग की तैयारी, <span class="hl">हल्की-फुल्की</span> और परीक्षा जैसी</h1><p>' + esc(b.name || "JobAlertTyping") + ' पर हिंदी (कृतिदेव, मंगल) और English के ' + n + ' परीक्षा-आधारित टेस्ट हैं। अपना आयोग चुनिए, टाइप कीजिए और सबमिट करते ही रिज़ल्ट देखिए।</p>' +
+    html(live + '<section class="s-hero"><div class="wrap s-hero-in"><div class="s-hero-txt"><span class="s-hi">👋 नमस्ते! मैं Keyu हूँ, आपका टाइपिंग साथी</span><h1>टाइपिंग की पक्की तैयारी, <span class="hl">असली परीक्षा</span> जैसी</h1><p>' + esc(b.name || "JobAlertTyping") + ' पर हिंदी (कृतिदेव, मंगल) और English के ' + n + ' परीक्षा-आधारित टेस्ट हैं। अपना आयोग चुनिए, टाइप कीजिए और सबमिट करते ही रिज़ल्ट देखिए।</p>' +
       '<div class="s-cta"><a class="btn s-main lg" href="#/exams">टेस्ट शुरू करें ' + ic("arrow") + '</a><a class="btn s-soft lg" href="#/practice/en/2">2 मिनट का डेमो</a></div>' + srch +
       '<div class="s-chips"><a href="#/exams/kruti" class="c-butter">कृतिदेव</a><a href="#/exams/inscript" class="c-mint">मंगल</a><a href="#/exams/en" class="c-peach">English</a></div></div>' +
       '<div class="s-hero-art"><div class="s-blob"></div>' + KEYCAPS + mascot("big", true) + '<div class="s-bubble">चलो, आज 10 मिनट!</div></div></div>' +
@@ -1009,7 +1016,7 @@
       '<section class="wrap s-sec"><div class="s-steps">' + steps.map(function (s, i) { return '<div class="s-step t-' + s[0] + '"><i>' + (i + 1) + "</i>" + ic(s[1]) + "<b>" + s[2] + "</b><p>" + s[3] + "</p></div>"; }).join("") + "</div></section>" +
       '<section class="wrap s-sec"><div class="s-board card"><div class="s-board-h"><div><h2>🏁 स्पीड बोर्ड</h2><p>छात्रों के हाल के टेस्ट: Gross और Net speed।</p></div><a class="btn s-soft" href="#/leaderboard">पूरा Leaderboard ' + ic("arrow") + '</a></div><div id="rtHome"></div></div></section>' +
       '<section class="wrap s-sec"><div class="s-feats">' + feats.map(function (f) { return '<div class="s-feat t-' + f[0] + '"><b>' + f[1] + "</b><span>" + f[2] + "</span></div>"; }).join("") + "</div></section>" +
-      '<section class="wrap s-sec"><div class="s-tiles"><a class="s-tile t-peach" href="#/leaderboard">' + ic("trophy") + '<b>Leaderboard</b><p>टॉप टाइपिस्ट और All India Rank</p></a><a class="s-tile t-mint" href="#/mocks">' + ic("clip") + '<b>मॉक टेस्ट</b><p>GK, कंप्यूटर, हिंदी, Reasoning, रैंक के साथ</p></a><a class="s-tile t-butter" href="#/learn">' + ic("book") + "<b>टाइपिंग सीखें</b><p>होम रो से वाक्य तक, स्क्रीन कीबोर्ड के साथ</p></a></div></section>" + bookStrip() + joinBlock(), true);
+      '<section class="wrap s-sec"><div class="s-tiles"><a class="s-tile t-peach" href="#/leaderboard">' + ic("trophy") + '<b>Leaderboard</b><p>टॉप टाइपिस्ट और All India Rank</p></a><a class="s-tile t-mint" href="#/mocks">' + ic("clip") + '<b>मॉक टेस्ट</b><p>Job Alert की फ़्री टेस्ट सीरीज़</p></a><a class="s-tile t-butter" href="#/learn">' + ic("book") + "<b>टाइपिंग सीखें</b><p>होम रो से वाक्य तक, स्क्रीन कीबोर्ड के साथ</p></a></div></section>" + bookStrip() + joinBlock(), true);
     bindTable($("rtHome"), resultRows(), 5);
     runStrip($("bmq"));
     $("hsf").onsubmit = function (ev) { ev.preventDefault(); var q = $("hsq").value.trim(); location.hash = "#/exams/" + encodeURIComponent(q || ""); };
@@ -1047,7 +1054,7 @@
   VIEWS.results = function () {
     var u = user();
     var mine = attempts().filter(function (a) { return u ? a.user === u.id : !a.user && !a.sample; });
-    var mm = mockAttempts().filter(function (a) { return u ? a.user === u.id : !a.user && !a.sample; });
+    var mm = C.simple ? [] : mockAttempts().filter(function (a) { return u ? a.user === u.id : !a.user && !a.sample; });
     function dt(s) { return new Date(s).toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }); }
     var rows = mine.map(function (a) { var e = exam(a.exam); return '<a class="mr" href="#/result/' + a.id + '"><span class="tgl tgl-' + a.layout + '">' + LAYOUT[a.layout] + '</span><div><b>' + esc(e ? e.name : a.title) + (a.sample ? ' <i class="smp-t">नमूना</i>' : "") + "</b><small>" + dt(a.at) + " · " + a.min + ' मिनट</small></div><span class="mr-n"><small>Net</small>' + n2(a.net) + '</span><span class="mr-n mr-acc"><small>Accuracy</small>' + n2(a.acc) + "%</span>" + ic("chev") + "</a>"; }).join("");
     var mrows = mm.map(function (a) { return '<a class="mr" href="#/mockresult/' + a.id + '"><span class="tgl tgl-en">मॉक</span><div><b>' + esc(a.title) + (a.sample ? ' <i class="smp-t">नमूना</i>' : "") + "</b><small>" + dt(a.at) + '</small></div><span class="mr-n"><small>Score</small>' + n2(a.score) + "/" + a.max + "</span>" + ic("chev") + "</a>"; }).join("");
