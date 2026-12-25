@@ -73,6 +73,7 @@ article h3{font-size:22px;margin:2px 0 10px}.say p{margin:0 0 12px}.say .qn{colo
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:40px;border-top:2px solid var(--ink);padding-top:22px}.nums p{margin:6px 0}.nums small{color:var(--soft);font-size:14px}.nums strong{font-size:clamp(30px,3.4vw,42px)}
 .note{border:2px solid var(--ink);padding:16px 20px;margin:34px 0 0}
 .dem{list-style:none;counter-reset:d;margin:0;padding:0;max-width:900px}.dem li{counter-increment:d;display:grid;grid-template-columns:64px 1fr;align-items:center;font-size:clamp(18px,2vw,22px);line-height:1.45;padding:18px 0;border-bottom:1px solid var(--line)}.dem li:before{content:counter(d);font-weight:700;font-size:40px;line-height:1}.dem li>span{grid-column:2}
+.dem mark{background:#f8dc80;color:inherit;font-weight:700;padding:1px 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}.motto{font-weight:700;font-size:clamp(18px,2vw,22px);margin:28px 0 0}
 .sign{background:var(--ink);color:#fff;padding:32px;margin-top:40px;text-align:center}.sign .btn{background:var(--yel);color:var(--ink);border-color:var(--yel)}.sign .btn:hover{background:#fff;border-color:#fff}.sign .cap{color:#d0d0cc;margin-top:14px}
 #about h2{margin:34px 0 8px;font-size:23px}#about p,.src{max-width:46em}.src{padding-left:20px}.src li{margin:7px 0}
 footer{background:var(--ink);color:#fff;padding:32px 24px;text-align:center;font-size:15px}footer b{font-size:20px}footer p{margin:8px auto 0;max-width:46em}
