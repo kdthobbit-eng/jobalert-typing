@@ -61,6 +61,7 @@ article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32p
 article h3{font-size:22px;margin:2px 0 10px}.say p{margin:0 0 12px}.say .qn{color:var(--soft);font-size:14.5px;margin:0}
 .ans{display:grid;gap:4px;border-left:4px solid var(--ink);padding-left:12px}.ans .k b{color:var(--red)}
 :target.hit,article.hit,.soon li.hit{animation:hit 1.6s}@keyframes hit{0%,60%{background:#fdf3cf}}
+.srcs{margin-top:16px;border-top:1px solid var(--line);padding-top:10px;font-size:14.5px;line-height:1.45}.srcs p{margin:4px 0 0}.srcs ul{list-style:none;margin:4px 0 0;padding:0}.srcs li{padding:5px 0}.srcs a{overflow-wrap:anywhere}.srcs a:hover{color:var(--red)}
 .paper{border:1px solid var(--line);padding:20px 22px;font-size:15.5px;line-height:1.55;box-shadow:4px 4px 0 var(--desk)}.paper .stem{margin:0 0 10px}
 .st{margin:0 0 12px;padding-left:24px}.st li{margin:5px 0}.st .bad span{background:linear-gradient(transparent 58%,#f8dc80 58% 92%,transparent 92%);box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .op{list-style:none;margin:0;padding:0;display:grid;gap:3px}.op li span{display:inline-block;padding:3px 12px 3px 8px;border:2.5px solid transparent}.op .key span{border-color:var(--red);border-radius:52% 46% 50% 48%/60% 52% 62% 50%;transform:rotate(-.8deg);padding:4px 18px 4px 12px;margin-left:-4px}.op .prop span{border-bottom:2.5px dashed var(--ink)}
