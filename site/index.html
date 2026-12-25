@@ -9,7 +9,7 @@
 <link rel="icon" href="../assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../shared/ui.css?v=28">
+<link rel="stylesheet" href="../shared/ui.css?v=29">
 <style>
 :root{
   --font:Nunito,"Noto Sans Devanagari",system-ui,sans-serif;--font-head:"Baloo 2","Noto Sans Devanagari",sans-serif;--font-hi:"Noto Sans Devanagari",sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace;
@@ -245,13 +245,19 @@ body.testing .side-res,body[data-page="result"] .side-res,body[data-page="mockre
 .s-fct{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0 0;font-size:13.5px}.s-fct a,.s-ftr .s-fct a{display:inline-flex;padding:0;align-items:center;gap:6px;color:var(--ink);font-weight:700}.s-fct .ic{width:15px;height:15px;color:var(--blue)}
 @media (max-width:900px){.jl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.jl-grid{grid-template-columns:minmax(0,1fr);gap:10px}.jl{padding:11px 13px}.jl-ic{width:40px;height:40px}}
+/* round 13: English bottom bar + Study Material */
+.bnav a span{font-size:10.5px;line-height:1.15;text-align:center;max-width:72px}
+@media (max-width:360px){.bnav a span{font-size:10px}}
+.st-ic .ic,.ay-head .ac-ini .ic{width:22px;height:22px}
+.st-card b{font-size:16px;letter-spacing:.01em}
+.st-empty{margin-top:18px}
 </style>
 </head>
 <body>
-<script src="../shared/passages.js?v=28"></script>
-<script src="../shared/typing.js?v=28"></script>
-<script src="../shared/mocks.js?v=28"></script>
-<script src="../shared/app.js?v=28"></script>
+<script src="../shared/passages.js?v=29"></script>
+<script src="../shared/typing.js?v=29"></script>
+<script src="../shared/mocks.js?v=29"></script>
+<script src="../shared/app.js?v=29"></script>
 <script>JASite.init({ns:"s1",simple:true,theme:"light",brand:{name:"JobAlertTyping"}});</script>
 </body>
 </html>

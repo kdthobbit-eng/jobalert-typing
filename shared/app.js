@@ -903,7 +903,7 @@
 
 
   /* ================= simple (blue) layout ================= */
-  var SGROUP = { home: "home", exams: "exams", aayog: "exams", exam: "exams", test: "exams", result: "results", results: "results", daily: "daily", courses: "courses", plans: "courses", login: "login", register: "login" };
+  var SGROUP = { study: "study", home: "home", exams: "exams", aayog: "exams", exam: "exams", test: "exams", result: "results", results: "results", daily: "daily", courses: "courses", plans: "courses", login: "login", register: "login" };
   var SAMPLE_RESULTS = [["राहुल वर्मा", "upsssc", "kruti", 31.4, 29.2], ["प्रिया सिंह", "highcourt", "en", 38.2, 36.5], ["अमित यादव", "ssc", "en", 41.0, 38.6], ["नेहा गुप्ता", "upsssc", "inscript", 27.9, 25.1], ["सौरभ मिश्रा", "police", "kruti", 33.5, 31.8], ["काजल पाल", "deo", "en", 44.6, 42.9], ["विकास कुमार", "endurance", "kruti", 29.3, 26.4], ["अंकिता शुक्ला", "cpct", "inscript", 26.2, 24.7], ["रोहित तिवारी", "highcourt", "kruti", 30.8, 28.0], ["पूजा मौर्य", "upsssc", "en", 36.1, 34.4]];
   function keysFor(t) { var e = exam(t.exam); return t.min * (e ? e.target[langOf(t.layout)] : 25) * 5; }
   function pickTests(n) {
@@ -962,16 +962,16 @@
   function socialRow() { return '<div class="s-social">' + JA_LINKS.map(function (l) { var ext = /^https/.test(l[3]); return '<a class="so jl-' + l[0] + '" href="' + l[3] + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + ' aria-label="' + esc(l[1]) + '" title="' + esc(l[1] + " · " + l[2]) + '">' + ic(l[0]) + "</a>"; }).join("") + "</div>"; }
   function sShell() {
     var b = C.brand || {};
-    var nav = [["home", "होम", "#/"], ["exams", "आयोग व परीक्षाएँ", "#/exams"], ["daily", "<i class=\"dot\"></i> Live Typing", "#/daily"], ["mocks", "मॉक टेस्ट", "#/mocks"], ["leaderboard", "Leaderboard", "#/leaderboard"], ["courses", "Pricing", "#/courses"]];
+    var nav = [["home", "होम", "#/"], ["exams", "Exam Select", "#/exams"], ["daily", "<i class=\"dot\"></i> Live Typing", "#/daily"], ["study", "Study Material", "#/study"], ["mocks", "मॉक टेस्ट", "#/mocks"], ["leaderboard", "Leaderboard", "#/leaderboard"], ["courses", "Pricing", "#/courses"]];
     var more = [["books", "book", "किताबें (Job Alert)", "#/books"], ["mocks", "clip", "मॉक टेस्ट", "#/mocks"], ["learn", "book", "टाइपिंग सीखें", "#/learn"], ["leaderboard", "trophy", "Leaderboard", "#/leaderboard"], ["jobs", "brief", "जॉब अलर्ट", "#/jobs"], ["dashboard", "user", "मेरा डैशबोर्ड", "#/dashboard"], ["custom", "pen", "अपना पैसेज", "#/custom"], ["faq", "file", "FAQ", "#/faq"], ["contact", "send", "Job Alert से जुड़ें / संपर्क", "#/contact"], ["admin", "gear", "Admin Panel", "#/admin"]];
     var logo = '<a class="logo" href="#/"><img src="../assets/logo-mark.png" alt="JobAlertTyping">' + brandMark(b) + "</a>";
     document.body.innerHTML =
       '<header class="hdr s-hdr"><div class="wrap hdr-in"><button class="iconbtn" id="menuBtn" aria-label="मेनू">' + ic("menu") + "</button>" + logo + '<nav class="nav">' + nav.map(function (n) { return '<a href="' + n[2] + '" data-nav="' + n[0] + '">' + n[1] + "</a>"; }).join("") + '</nav><div class="hdr-act"><a class="rbtn rb-res" href="#/results" aria-label="मेरे रिज़ल्ट" title="मेरे रिज़ल्ट">' + ic("chart") + '<span>मेरे रिज़ल्ट</span></a><div id="userBox"></div></div></div></header>' +
       '<aside class="drawer" id="drawer"><div class="dr-head">' + logo + '<button class="iconbtn" id="drClose" aria-label="बंद करें">' + ic("x") + '</button></div><div id="drawerUser" class="dr-user"></div><nav>' +
-      [["home", "home", "होम", "#/"], ["exams", "keyboard", "आयोग व परीक्षाएँ", "#/exams"], ["daily", "zap", "Live Typing", "#/daily"], ["results", "chart", "मेरे रिज़ल्ट", "#/results"], ["courses", "award", "Pricing", "#/courses"]].concat(more).map(function (l) { return '<a href="' + l[3] + '" data-nav="' + l[0] + '">' + ic(l[1]) + "<span>" + l[2] + "</span>" + ic("chev", "ch") + "</a>"; }).join("") + '</nav></aside><div class="scrim" id="scrim"></div>' +
+      [["home", "home", "होम", "#/"], ["exams", "keyboard", "Exam Select", "#/exams"], ["daily", "zap", "Live Typing", "#/daily"], ["study", "book", "Study Material", "#/study"], ["results", "chart", "मेरे रिज़ल्ट", "#/results"], ["courses", "award", "Pricing", "#/courses"]].concat(more).map(function (l) { return '<a href="' + l[3] + '" data-nav="' + l[0] + '">' + ic(l[1]) + "<span>" + l[2] + "</span>" + ic("chev", "ch") + "</a>"; }).join("") + '</nav></aside><div class="scrim" id="scrim"></div>' +
       '<main id="app"></main>' +
-      '<footer class="s-ftr"><svg class="s-wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30c120-30 240-30 360 0s240 30 360 0 240-30 360 0 240 30 360 0v30H0z"/></svg><div class="s-ftr-body"><div class="wrap s-ftr-in"><div class="s-fbrand">' + mascot("sm") + "<div>" + brandMark(b) + '<p>सरकारी परीक्षाओं की हिंदी और English टाइपिंग, रोज़ थोड़ा-थोड़ा।</p>' + socialRow() + '<p class="s-fct"><a href="tel:+917880777471">' + ic("phone") + ' 7880777471</a><a href="mailto:jobalert316@gmail.com">' + ic("mail") + ' jobalert316@gmail.com</a></p></div></div><div><h4>टाइपिंग</h4><a href="#/exams">आयोग व परीक्षाएँ</a><a href="#/results">मेरे रिज़ल्ट</a><a href="#/daily">Live Typing</a><a href="#/learn">टाइपिंग सीखें</a></div><div><h4>और</h4><a href="#/books">किताबें</a><a href="#/mocks">मॉक टेस्ट</a><a href="#/leaderboard">Leaderboard</a><a href="#/jobs">जॉब अलर्ट</a><a href="#/courses">Pricing</a></div><div><h4>मदद</h4><a href="#/about">हमारे बारे में</a><a href="#/faq">FAQ</a><a href="#/contact">संपर्क</a><a href="#/admin">Admin</a></div></div><div class="wrap s-ftr-bot">© ' + new Date().getFullYear() + " " + esc(b.name || "JobAlertTyping") + " · डेमो वेबसाइट</div></div></footer>" +
-      '<nav class="bnav">' + [["home", "home", "होम", "#/"], ["exams", "grid", "आयोग", "#/exams"], ["daily", "zap", "Live", "#/daily"], ["mocks", "clip", "मॉक", "#/mocks"], ["dashboard", "user", "प्रोफ़ाइल", "#/dashboard"]].map(function (l) { return '<a href="' + l[3] + '" data-nav="' + l[0] + '">' + ic(l[1]) + "<span>" + l[2] + "</span></a>"; }).join("") + "</nav>" + '<a class="side-res" href="#/results" data-nav="results">' + ic("chart") + "<span>मेरे रिज़ल्ट</span></a>";
+      '<footer class="s-ftr"><svg class="s-wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30c120-30 240-30 360 0s240 30 360 0 240-30 360 0 240 30 360 0v30H0z"/></svg><div class="s-ftr-body"><div class="wrap s-ftr-in"><div class="s-fbrand">' + mascot("sm") + "<div>" + brandMark(b) + '<p>सरकारी परीक्षाओं की हिंदी और English टाइपिंग, रोज़ थोड़ा-थोड़ा।</p>' + socialRow() + '<p class="s-fct"><a href="tel:+917880777471">' + ic("phone") + ' 7880777471</a><a href="mailto:jobalert316@gmail.com">' + ic("mail") + ' jobalert316@gmail.com</a></p></div></div><div><h4>टाइपिंग</h4><a href="#/exams">Exam Select</a><a href="#/study">Study Material</a><a href="#/results">मेरे रिज़ल्ट</a><a href="#/daily">Live Typing</a><a href="#/learn">टाइपिंग सीखें</a></div><div><h4>और</h4><a href="#/books">किताबें</a><a href="#/mocks">मॉक टेस्ट</a><a href="#/leaderboard">Leaderboard</a><a href="#/jobs">जॉब अलर्ट</a><a href="#/courses">Pricing</a></div><div><h4>मदद</h4><a href="#/about">हमारे बारे में</a><a href="#/faq">FAQ</a><a href="#/contact">संपर्क</a><a href="#/admin">Admin</a></div></div><div class="wrap s-ftr-bot">© ' + new Date().getFullYear() + " " + esc(b.name || "JobAlertTyping") + " · डेमो वेबसाइट</div></div></footer>" +
+      '<nav class="bnav">' + [["home", "home", "Home", "#/"], ["exams", "grid", "Exam Select", "#/exams"], ["study", "book", "Study Material", "#/study"], ["mocks", "clip", "Mock Test", "#/mocks"], ["dashboard", "user", "Profile", "#/dashboard"]].map(function (l) { return '<a href="' + l[3] + '" data-nav="' + l[0] + '">' + ic(l[1]) + "<span>" + l[2] + "</span></a>"; }).join("") + "</nav>" + '<a class="side-res" href="#/results" data-nav="results">' + ic("chart") + "<span>मेरे रिज़ल्ट</span></a>";
     $app = $("app");
     function close() { document.body.classList.remove("menu-open"); }
     $("menuBtn").onclick = function () { document.body.classList.add("menu-open"); };
@@ -1002,7 +1002,7 @@
 
   function sHome() {
     var daily = dailyTest(), n = visibleTests().length, b = C.brand || {};
-    var steps = [["aqua", "grid", "आयोग चुनें", "UPSSSC, हाई कोर्ट, SSC, पुलिस, जो भी आपका हो।"], ["blush", "pen", "आराम से टाइप करें", "उसी परीक्षा का समय, नियम और लंबा पैसेज।"], ["lime", "chart", "सबमिट करते ही रिज़ल्ट", "Gross, Net, पूरी-आधी गलती और रैंक।"]];
+    var steps = [["aqua", "grid", "Exam Select करें", "UPSSSC, हाई कोर्ट, SSC, पुलिस, जो भी आपका हो।"], ["blush", "pen", "आराम से टाइप करें", "उसी परीक्षा का समय, नियम और लंबा पैसेज।"], ["lime", "chart", "सबमिट करते ही रिज़ल्ट", "Gross, Net, पूरी-आधी गलती और रैंक।"]];
     var feats = [["butter", "हिंदी कृतिदेव", "Remington लेआउट"], ["sky", "हिंदी मंगल", "Inscript लेआउट"], ["peach", "English", "capital, विराम चिह्न तक जाँच"], ["mint", "रोज़ Live", "सबके लिए एक पैसेज"]];
     var dp = daily ? passage(daily.pid) : null;
     var live = daily ? '<section class="wrap s-live-wrap"><a class="s-live" href="#/daily"><span class="lv-pill"><i class="dot"></i> LIVE</span><span class="lv-txt"><b>आज का Live Typing पैसेज</b><small>' + esc(dp ? dp.title : daily.title) + " · " + LAYOUT[daily.layout] + " · " + daily.min + ' मिनट · सबके लिए एक ही पैसेज</small></span><span class="lv-go">अभी टाइप करें ' + ic("arrow") + "</span></a></section>" : "";
@@ -1011,8 +1011,8 @@
       '<div class="s-cta"><a class="btn s-main lg" href="#/exams">टेस्ट शुरू करें ' + ic("arrow") + '</a><a class="btn s-soft lg" href="#/practice/en/2">2 मिनट का डेमो</a></div>' + srch +
       '<div class="s-chips"><a href="#/exams/kruti" class="c-butter">कृतिदेव</a><a href="#/exams/inscript" class="c-mint">मंगल</a><a href="#/exams/en" class="c-peach">English</a></div></div>' +
       '<div class="s-hero-art"><div class="s-blob"></div>' + KEYCAPS + mascot("big", true) + '<div class="s-bubble">चलो, आज 10 मिनट!</div></div></div>' +
-      '<div class="wrap s-stats"><div><b>' + n + '</b><span>टाइपिंग टेस्ट</span></div><div><b>' + AAYOG.length + '</b><span>आयोग</span></div><div><b>20</b><span>मिनट तक के लंबे पैसेज</span></div><div><b>रोज़</b><span>नया Live पैसेज</span></div></div></section>' +
-      '<section class="wrap s-sec"><div class="s-head2"><div><h2>अपना आयोग चुनिए</h2><p>हर आयोग के कार्ड में उसकी सारी परीक्षाएँ और टेस्ट।</p></div><a class="s-more" href="#/exams">सभी ' + n + ' टेस्ट ' + ic("arrow") + "</a></div>" + aGrid() + "</section>" +
+      '<div class="wrap s-stats"><div><b>' + n + '</b><span>टाइपिंग टेस्ट</span></div><div><b>' + AAYOG.length + '</b><span>Exam</span></div><div><b>20</b><span>मिनट तक के लंबे पैसेज</span></div><div><b>रोज़</b><span>नया Live पैसेज</span></div></div></section>' +
+      '<section class="wrap s-sec"><div class="s-head2"><div><h2>Exam Select करें</h2><p>हर कार्ड में उस आयोग की सारी परीक्षाएँ और टेस्ट हैं।</p></div><a class="s-more" href="#/exams">सभी ' + n + ' टेस्ट ' + ic("arrow") + "</a></div>" + aGrid() + "</section>" +
       '<section class="wrap s-sec"><div class="s-steps">' + steps.map(function (s, i) { return '<div class="s-step t-' + s[0] + '"><i>' + (i + 1) + "</i>" + ic(s[1]) + "<b>" + s[2] + "</b><p>" + s[3] + "</p></div>"; }).join("") + "</div></section>" +
       '<section class="wrap s-sec"><div class="s-board card"><div class="s-board-h"><div><h2>🏁 स्पीड बोर्ड</h2><p>छात्रों के हाल के टेस्ट: Gross और Net speed।</p></div><a class="btn s-soft" href="#/leaderboard">पूरा Leaderboard ' + ic("arrow") + '</a></div><div id="rtHome"></div></div></section>' +
       '<section class="wrap s-sec"><div class="s-feats">' + feats.map(function (f) { return '<div class="s-feat t-' + f[0] + '"><b>' + f[1] + "</b><span>" + f[2] + "</span></div>"; }).join("") + "</div></section>" +
@@ -1024,9 +1024,9 @@
   function sExams(pre) {
     var all = visibleTests();
     function hay(t) { var ex = exam(t.exam), ay = AAYOG.filter(function (a) { return a.posts.some(function (p) { return p[0] === t.exam; }); }); return (ex.name + " " + ex.en + " " + t.title + " " + LAYOUT[t.layout] + " " + (LAYOUT_FULL[t.layout] || "") + " " + ({ kruti: "kruti krutidev remington hindi हिंदी", inscript: "mangal inscript unicode hindi हिंदी", en: "english अंग्रेज़ी" })[t.layout] + " " + ay.map(function (a) { return a.short + " " + a.name + " " + a.posts.map(function (p) { return p[1]; }).join(" "); }).join(" ")).toLowerCase(); }
-    html('<div class="s-pagehead">' + mascot("tiny") + '<h1>आयोग के हिसाब से टाइपिंग टेस्ट</h1><p>ऊपर टेस्ट खोजिए, या अपने आयोग का कार्ड खोलिए।</p></div>' +
+    html('<div class="s-pagehead">' + mascot("tiny") + '<h1>Exam Select करें</h1><p>ऊपर टेस्ट खोजिए, या अपनी परीक्षा का कार्ड खोलिए।</p></div>' +
       '<div class="s-filter card s-filter-top"><span class="ss-ic">' + ic("search") + '</span><input id="q" placeholder="टेस्ट खोजें, जैसे UPSSSC, कोर्ट, SSC, मंगल, Banking" aria-label="टेस्ट खोजें"><select id="fl"><option value="">सभी भाषा / लेआउट</option><option value="kruti">हिंदी कृतिदेव</option><option value="inscript">हिंदी मंगल</option><option value="en">English</option></select></div><p class="muted small" id="cnt"></p><div class="xgrid" id="xg"></div>' +
-      '<h2 class="s-h3" id="ayh">आयोग चुनिए</h2>' + aGrid());
+      '<h2 class="s-h3" id="ayh">Exam Select</h2>' + aGrid());
     function draw() {
       var q = $("q").value.trim().toLowerCase(), l = $("fl").value;
       if (!q && !l) { $("cnt").textContent = ""; $("xg").innerHTML = ""; return; }
@@ -1048,7 +1048,7 @@
         return '<section class="ay-post"><div class="ay-ph"><span class="ay-num">' + (i + 1) + '</span><div><b>' + esc(p[1]) + "</b><small>" + esc(e.name) + " · लक्ष्य हिंदी " + e.target.hi + " / English " + e.target.en + " WPM · " + e.min + ' मिनट</small></div><span class="ay-c">' + ts.length + ' टेस्ट</span></div><div class="xgrid">' + (ts.map(testCard).join("") || '<div class="empty">इस लेआउट में टेस्ट नहीं है।</div>') + "</div></section>";
       }).join("");
     }
-    html('<div class="ay-crumb"><a href="#/">होम</a> / <a href="#/exams">आयोग</a> / ' + esc(a.short) + '</div><div class="ay-head t-' + a.tint + '"><span class="ac-ini lg">' + a.ini + '</span><div><h1>' + esc(a.short) + "</h1><p>" + esc(a.name) + " · " + a.posts.length + " परीक्षा" + (a.posts.length > 1 ? "एँ" : "") + " · " + aTests(a).length + ' टेस्ट</p></div>' + mascot("tiny ay-m", true) + '</div><div class="seg ay-seg" id="ayl"><button data-l="" class="on">सभी</button><button data-l="kruti">कृतिदेव</button><button data-l="inscript">मंगल</button><button data-l="en">English</button></div><div id="ayb">' + body() + '</div><h2 class="s-h3">दूसरे आयोग</h2>' + aGrid(a.id));
+    html('<div class="ay-crumb"><a href="#/">होम</a> / <a href="#/exams">Exam Select</a> / ' + esc(a.short) + '</div><div class="ay-head t-' + a.tint + '"><span class="ac-ini lg">' + a.ini + '</span><div><h1>' + esc(a.short) + "</h1><p>" + esc(a.name) + " · " + a.posts.length + " परीक्षा" + (a.posts.length > 1 ? "एँ" : "") + " · " + aTests(a).length + ' टेस्ट</p></div>' + mascot("tiny ay-m", true) + '</div><div class="seg ay-seg" id="ayl"><button data-l="" class="on">सभी</button><button data-l="kruti">कृतिदेव</button><button data-l="inscript">मंगल</button><button data-l="en">English</button></div><div id="ayb">' + body() + '</div><h2 class="s-h3">दूसरे Exam</h2>' + aGrid(a.id));
     [].forEach.call(document.querySelectorAll("#ayl button"), function (b) { b.onclick = function () { lay = this.getAttribute("data-l"); [].forEach.call(document.querySelectorAll("#ayl button"), function (x) { x.classList.toggle("on", x === b); }); $("ayb").innerHTML = body(); }; });
   };
   VIEWS.results = function () {
@@ -1108,6 +1108,21 @@
     }
     requestAnimationFrame(tick);
   }
+  var STUDY = [
+    ["magazine", "MONTHLY MAGAZINE CURRENT AFFAIRS", "हर महीने की करंट अफेयर्स मैगज़ीन", "cal", "sky"],
+    ["pyq", "UPSSSC PREVIOUS YEAR PAPER", "UPSSSC के पिछले वर्षों के प्रश्नपत्र", "file", "mint"],
+    ["notes", "SHORT NOTES / ONE LINER", "छोटे नोट्स और वन लाइनर", "pen", "peach"]
+  ];
+  VIEWS.study = function (id) {
+    var f = STUDY.filter(function (x) { return x[0] === id; })[0];
+    if (f) {
+      html('<div class="ay-crumb"><a href="#/">होम</a> / <a href="#/study">Study Material</a> / ' + esc(f[1]) + '</div><div class="ay-head t-' + f[4] + '"><span class="ac-ini lg">' + ic(f[3]) + '</span><div><h1>' + esc(f[1]) + "</h1><p>" + esc(f[2]) + '</p></div></div><div class="empty st-empty">' + ic("file") + '<p>इस फ़ोल्डर में फ़ाइलें जल्द ही जोड़ी जाएँगी।</p><a class="btn s-soft" href="#/study">' + "सभी फ़ोल्डर</a></div>");
+      return;
+    }
+    html('<div class="s-pagehead">' + mascot("tiny") + '<h1>Study Material</h1><p>करंट अफेयर्स मैगज़ीन, पिछले वर्षों के पेपर और शॉर्ट नोट्स, सब एक जगह।</p></div><div class="agrid st-grid">' + STUDY.map(function (x) {
+      return '<a class="xc ac st-card t-' + x[4] + '" href="#/study/' + x[0] + '"><div class="xc-top"><span class="ac-ini st-ic">' + ic(x[3]) + '</span><small>फ़ोल्डर</small></div><b>' + esc(x[1]) + "</b><p>" + esc(x[2]) + '</p><span class="xc-go">खोलें ' + ic("arrow") + "</span></a>";
+    }).join("") + "</div>");
+  };
   VIEWS.books = function () {
     var tints = BK_TINTS;
     html('<div class="s-pagehead">' + mascot("tiny") + '<h1>Job Alert की किताबें</h1><p>UPSSSC, UP Police, RO/ARO, Super TET और कंप्यूटर की तैयारी के लिए। किताब Book Haat से खरीदी जाती है।</p></div>' +
